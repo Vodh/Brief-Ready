@@ -1,6 +1,6 @@
 # BriefReady
 
-**Team Alt F4 | Hackathon Round 2 | v0.5**
+**Team Alt F4 | Hackathon Round 2 |**
 
 BriefReady helps developers turn vague client requests into clear, evidence-backed project briefs. Clients often know what they want to build but haven't worked out the details. Instead of leaving developers to guess, we built a tool that asks the right questions, records client decisions and generates an editable brief.
 
