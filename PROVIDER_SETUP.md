@@ -1,6 +1,6 @@
-> v0.5 update: see [START_HERE.md](START_HERE.md) for optimized mode, optional OpenRouter and cache.
 
-# BriefReady v0.4 — provider failover
+
+# BriefReady — provider failover
 
 The shared gateway preserves `generate_structured(prompt, schema)` and uses the same application, contracts and database. All live calls validate the response against the existing Pydantic model. Mock mode remains separate and is never used as a fallback. Existing installations default to Gemini-only unless you set `BRIEFREADY_LLM_PROVIDERS`.
 
