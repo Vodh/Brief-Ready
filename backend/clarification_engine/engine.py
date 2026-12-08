@@ -38,7 +38,7 @@ def validate_initial_questions(result: QuestionSet, targets: list[RequirementInp
     seen = set()
     clean = []
     for q in result.questions:
-        # Reject hallucinated requirement references and duplicate question IDs.
+                                                                                
         if q.id in seen or not q.requirement_ids or not set(q.requirement_ids).issubset(valid_ids):
             continue
         seen.add(q.id)
@@ -91,7 +91,7 @@ def generate_adaptive_questions(
         clean.append(q)
     clean.sort(key=lambda q: _priority_rank(q.priority))
     result.questions = clean[:MAX_FOLLOWUPS]
-    # The clarification agent reports candidate coverage only; decision engine owns status changes.
+                                                                                                   
     result.resolved_requirement_ids = [x for x in result.resolved_requirement_ids if x in valid_ids]
     result.still_unclear_requirement_ids = [x for x in result.still_unclear_requirement_ids if x in valid_ids]
     return result

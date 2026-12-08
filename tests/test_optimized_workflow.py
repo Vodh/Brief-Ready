@@ -57,7 +57,7 @@ def test_combined_failure_keeps_project_and_retry_does_not_extract(setup,monkeyp
         assert reply.status_code==201
         saved=ProjectState.model_validate(reply.json())
         assert saved.intelligence_pending and saved.intelligence_warning
-        assert saved.requirements and saved.questions # deterministic coverage, not fake LLM results
+        assert saved.requirements and saved.questions                                               
         assert svc.get_project(saved.project_id)==saved
     recovered=client.post(f'/projects/{saved.project_id}/intelligence/retry')
     assert recovered.status_code==200

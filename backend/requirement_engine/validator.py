@@ -2,7 +2,7 @@
 import re
 from backend.shared.schemas import Requirement
 
-# Conservative screen. The separate critic handles semantic context.
+                                                                    
 HEDGE = re.compile(r"\b(?:maybe|perhaps|possibly|if possible|if necessary|if needed|might|not decided|not finalized|not finalised)\b", re.IGNORECASE)
 
 

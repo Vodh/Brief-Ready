@@ -33,8 +33,8 @@ def _supported(state: ProjectState, req: Requirement) -> bool:
     if _scope_choice(q, req, decision, label) == req.polarity:
         return req.evidence == (label or f'Rejected: {q.text}')
     if decision.action == 'approve' and req.polarity == 'include' and req.evidence == label:
-        # Reconstruct the pre-resolution field to validate the same automatic
-        # rule used by the decision engine (including paraphrased dates).
+                                                                             
+                                                                         
         suffix = ': ' + label
         if not req.description.endswith(suffix):
             return False
@@ -45,8 +45,8 @@ def _supported(state: ProjectState, req: Requirement) -> bool:
 
 
 def _active_rule(state: ProjectState, req: Requirement) -> bool:
-    # A decision-derived rule about an optional workflow is not an unconditional
-    # build instruction until its parent scope is confirmed and included.
+                                                                                
+                                                                         
     if req.source != 'client_decision' or not req.decision_id:
         return True
     d = next((d for d in state.decisions if d.id == req.decision_id), None)
@@ -64,7 +64,7 @@ def get_semantic_lock(state: ProjectState) -> SemanticLock:
     for r in state.requirements:
         if r.id in inactive:
             continue
-        # Conditional decision-derived rules are irrelevant once parent scope is explicitly excluded.
+                                                                                                     
         d = next((d for d in state.decisions if d.id == r.decision_id), None)
         if d and r.id == stable_id('REQ-DEC', d.id, d.question_id) and any(
             x.id in d.requirement_ids and x.status == 'confirmed' and x.polarity == 'exclude' and _supported(state, x)
@@ -73,7 +73,7 @@ def get_semantic_lock(state: ProjectState) -> SemanticLock:
             continue
         groups.setdefault(normalize(r.description), []).append(r)
     for records in groups.values():
-        # Conflicting records with the same normalized description remain unresolved.
+                                                                                     
         confirmed = [r for r in records if r.status == 'confirmed' and r.polarity in ('include', 'exclude') and _supported(state, r) and _active_rule(state, r)]
         polarities = {r.polarity for r in confirmed}
         if len(polarities) != 1:
@@ -87,8 +87,8 @@ def get_semantic_lock(state: ProjectState) -> SemanticLock:
                     lock.requires_approval.extend(f'{req.description}: {detail}' for detail in r.unresolved)
         else:
             lock.must_not_implement.append(req.description)
-    # Remaining/deferred questions are visible even when the parent feature is confirmed.
-    # Explicit exclusions suppress questions linked solely to excluded features.
+                                                                                         
+                                                                                
     excluded = {r.id for r in state.requirements if r.description in lock.must_not_implement and r.polarity == 'exclude'}
     for q in state.questions:
         if q.status in ('open', 'deferred') and condition_status(state, q)[0] == 'active' and not (q.requirement_ids and set(q.requirement_ids).issubset(excluded)):

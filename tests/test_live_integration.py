@@ -168,7 +168,7 @@ def test_four_real_engines_work_together_with_stubbed_llm(monkeypatch, tmp_path)
     assert "Online payments" in brief.json()["semantic_lock"]["must_not_implement"]
     assert "Q-P2-003" in brief.text
 
-    # P1 extraction+critic, P2 initial+adaptive, and P3's two public generation paths ran.
+                                                                                          
     assert p1_calls == [ExtractionResult, CriticResult]
     assert p2_calls == [QuestionSet, AdaptiveQuestionSet]
     assert len(p3_calls) >= 2

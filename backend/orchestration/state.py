@@ -27,7 +27,7 @@ def merge_questions(state: ProjectState, candidates: list[Question]) -> None:
             continue
         if key in keys:
             prior = keys[key]
-            # An identical question can be reused as a parent only when its option IDs agree.
+                                                                                             
             if {(o.id,o.label) for o in prior.options} == {(o.id,o.label) for o in q.options}:
                 remap[q.id] = prior.id
             elif q.id != prior.id:
@@ -76,7 +76,7 @@ def prepare_ranking(state: ProjectState) -> ProjectState:
         q.condition_issue = reason
         targets = set(q.requirement_ids)
         unavailable = status != 'active' or bool(targets and targets <= excluded)
-        # A conditional detail may be relevant even after the parent scope is settled.
+                                                                                      
         if (not q.depends_on and q.kind == 'clarification' and q.resolution_hint != 'detail'
                 and targets and targets <= full):
             unavailable = True
@@ -92,7 +92,7 @@ def prepare_ranking(state: ProjectState) -> ProjectState:
             if targets and targets <= covered:
                 unavailable = True
                 q.condition_issue = 'Replaced by a more specific generated question.'
-        # Deferred status is historical, not terminal. Keep it visible when eligible.
+                                                                                     
         if unavailable:
             q.status = 'inactive'
             q.priority = 0
@@ -103,7 +103,7 @@ def prepare_ranking(state: ProjectState) -> ProjectState:
 
 
 def apply_ranking(state: ProjectState, ranked: list[Question]) -> None:
-    # Person 2 contract: return ALL applicable open questions, not only the first N.
+                                                                                    
     current = {q.id: q for q in state.questions if q.status == 'open'}
     selected = []
     seen = set()

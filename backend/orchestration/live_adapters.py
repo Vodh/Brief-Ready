@@ -42,7 +42,7 @@ def _shared_question(candidate: Any) -> Question | None:
     """Convert a Person 2 ClarificationQuestion into the shared Question model."""
     answer_type = _ANSWER_TYPES.get(candidate.answer_type)
     if answer_type is None:
-        # Do not silently misrepresent an unsupported control type.
+                                                                   
         return None
 
     options: list[Option] = []
@@ -209,7 +209,7 @@ def map_explicit_question_dependencies(state: ProjectState) -> list[Dependency]:
 def rank_all_open_questions(state: ProjectState) -> list[Question]:
     """Deterministically rank every open question; never drop the tail silently."""
     open_questions = [q.model_copy(deep=True) for q in state.questions if q.status == "open"]
-    # Count distinct reachable unresolved requirements, not repeated edges or cycles.
+                                                                                     
     unresolved = {r.id for r in state.requirements if r.polarity != 'exclude' and (r.status != 'confirmed' or r.unresolved)} - not_applicable_ids(state)
     edges = {}
     for d in state.dependencies:
@@ -245,7 +245,7 @@ def coverage_questions(state: ProjectState) -> list[Question]:
             break
         if r.id in inactive or r.id in covered or r.polarity == 'exclude' or (r.status == 'confirmed' and not r.unresolved):
             continue
-        # One stable review question per requirement; history remains intact.
+                                                                             
         detail = r.status == 'confirmed'
         text = f'Review remaining details for {r.description}' if detail else f'What should the brief record for {r.description}?'
         questions.append(Question(id=stable_id('REVIEW', r.id), requirement_ids=[r.id],

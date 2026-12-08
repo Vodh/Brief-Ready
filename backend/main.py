@@ -13,7 +13,7 @@ from backend.orchestration.database import ProjectNotFound, StateConflict
 from backend.orchestration.engine import ProjectService, get_service
 from backend.orchestration.graph import WorkflowConfigurationError
 
-# Load mode/database settings before /health is called; process environment wins.
+                                                                                 
 load_dotenv(Path(__file__).resolve().parents[1] / '.env')
 
 
@@ -54,12 +54,12 @@ def create_app(service: ProjectService | None = None, mode: str | None = None) -
 
     @app.exception_handler(ValueError)
     async def invalid(request: Request, exc: ValueError):
-        # Decision engine uses safe ValueError messages for client validation.
+                                                                              
         return error(422, str(exc) if type(exc) is ValueError else 'Invalid project or engine data.')
 
     @app.exception_handler(RuntimeError)
     async def runtime(request: Request, exc: RuntimeError):
-        # Import lazily so the app can start before Person 1 is merged.
+                                                                       
         try:
             from backend.shared.llm_client import LLMError
         except ImportError:

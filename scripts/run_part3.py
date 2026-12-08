@@ -16,8 +16,8 @@ def main():
     print('Initial semantic lock:')
     print(get_semantic_lock(state).model_dump_json(indent=2))
     if args.live:
-        # The starter already contains Q-003, an interpretation card. Remove it
-        # from this temporary demo state to exercise the actual generator.
+                                                                               
+                                                                          
         state.questions = [q for q in state.questions if q.kind != 'interpretation']
         for generate in (generate_interpretations, generate_scenarios):
             cards = generate(state)

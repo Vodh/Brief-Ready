@@ -91,7 +91,7 @@ _NAMES = {"groq": "Groq", "gemini": "Gemini", "ollama": "Ollama", "openrouter": 
 
 
 def _provider_order():
-    # Preserve Gemini-only behaviour for existing installations until opted in.
+                                                                               
     order = list(dict.fromkeys(x.strip().lower() for x in
                                os.getenv("BRIEFREADY_LLM_PROVIDERS", "gemini").split(",") if x.strip()))
     if not order or any(x not in _NAMES for x in order):
@@ -119,7 +119,7 @@ def _model(provider):
 def _post(url, body, provider, timeout, headers=None):
     name = _NAMES[provider]
     try:
-        # Local prompts must never go via a configured proxy.
+                                                             
         with httpx.Client(timeout=httpx.Timeout(timeout, connect=5.0),
                           trust_env=(provider != "ollama"), follow_redirects=False) as client:
             resp = client.post(url, json=body, headers=headers)
@@ -149,8 +149,8 @@ def _validated(text, schema, name):
 
 
 def _completion_budget(schema):
-    # Bound requested generation size per stage rather than reserving 8192 for
-    # even a smoke test. Override for unusually complex projects if necessary.
+                                                                              
+                                                                              
     defaults = {"SmokeResponse": 512, "ExtractionResult": 3072,
                 "CriticResult": 1536, "CombinedResult": 4096,
                 "QuestionSet": 3072, "AdaptiveQuestionSet": 2048, "DraftResult": 2048}
@@ -205,7 +205,7 @@ def _openrouter(prompt, schema):
 
 
 def _ollama(prompt, schema):
-    # Fixed loopback endpoint: no credentials, no cloud fallback within Ollama.
+                                                                               
     model = _model("ollama")
     if "cloud" in model.lower():
         raise LLMError("Choose a downloaded local Ollama model, not a cloud model.")
@@ -265,7 +265,7 @@ def generate_structured(prompt: str, schema: type[T]) -> T:
         except LLMError as exc:
             failures.append(str(exc))
             if len(order) > 1 and isinstance(exc, ProviderError):
-                # Cool down unavailable/quota-limited providers across successive agent calls.
+                                                                                              
                 code = exc.code
                 if code in (401, 403, 404, 429) or (isinstance(code, int) and code >= 500):
                     delay = 120 if code == 429 else 60

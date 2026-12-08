@@ -6,7 +6,7 @@ class SmokeResponse(BaseModel):
 
 if __name__ == "__main__":
     import os
-    os.environ["BRIEFREADY_LLM_CACHE"] = "false"  # Connectivity check must hit a real provider.
+    os.environ["BRIEFREADY_LLM_CACHE"] = "false"                                                
     print("Checking shared AI gateway (cache bypassed)...", flush=True)
     try:
         result = generate_structured('Return a message saying "BriefReady connected".', SmokeResponse)

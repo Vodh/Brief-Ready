@@ -57,7 +57,7 @@ class ProjectService:
         if requirement_id in not_applicable_ids(before) or requirement_id not in eligible_ids(before, kind):
             return before
         focused = before.model_copy(deep=True)
-        # The original prompt is retained; limit target scope to one requirement.
+                                                                                 
         focused.requirements = [r for r in focused.requirements if r.id == requirement_id]
         fn = self.engines.interpretations if kind == 'interpretation' else self.engines.scenarios
         candidates = [q for q in fn(focused) if q.kind == kind and q.requirement_ids == [requirement_id]]
@@ -86,7 +86,7 @@ class ProjectService:
 
 @lru_cache(maxsize=1)
 def get_service() -> ProjectService:
-    # Load local settings for API mode/database as well as the LLM adapter.
+                                                                           
     load_dotenv(ROOT / '.env')
     mode = os.getenv('BRIEFREADY_MODE', 'live').lower()
     if mode not in ('live', 'mock'):

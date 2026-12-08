@@ -15,7 +15,7 @@ def build_brief(state: ProjectState, lock: SemanticLock) -> ProjectBrief:
                  and r.status == 'confirmed' and r.polarity == 'include' and not r.unresolved}
     pending_ids = {rid for q in state.questions if q.status in ('open', 'deferred') for rid in q.requirement_ids}
     ready_ids.difference_update(pending_ids)
-    # Hard prerequisite chains propagate blockers (including cycles, handled below).
+                                                                                    
     changed = True
     while changed:
         changed = False
@@ -23,7 +23,7 @@ def build_brief(state: ProjectState, lock: SemanticLock) -> ProjectBrief:
             if d.kind == 'hard' and d.dependent_id in ready_ids and d.prerequisite_id not in ready_ids:
                 ready_ids.remove(d.dependent_id)
                 changed = True
-    # Build a conservative topological order; cycles and their dependents stay blocked.
+                                                                                       
     remaining = set(ready_ids)
     ordered = []
     while remaining:
@@ -70,7 +70,7 @@ def build_brief(state: ProjectState, lock: SemanticLock) -> ProjectBrief:
 
 
 def _safe(text):
-    # Preserve content as display text; avoid raw HTML or Markdown links from client input.
+                                                                                           
     s = html.escape(str(text), quote=False)
     for c in '\\`*_{}[]()#!|':
         s = s.replace(c, '\\' + c)

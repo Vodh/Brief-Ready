@@ -39,7 +39,7 @@ def stable_id(prefix: str, *parts: str) -> str:
 
 
 def eligible_ids(state: ProjectState, kind: Literal['interpretation', 'scenario']) -> set[str]:
-    # One card of each kind per requirement for the MVP. Part 2 owns follow-ups.
+                                                                                
     already_covered = {rid for q in state.questions if q.kind == kind for rid in q.requirement_ids}
     return {
         r.id for r in state.requirements

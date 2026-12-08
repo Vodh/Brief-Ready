@@ -83,13 +83,13 @@ def _scope_choice(question: Question, requirement: Requirement, decision: Decisi
             return 'include'
         if choice in {'no', 'exclude', 'not required', f'no, exclude {name}', f'exclude {name}', f'exclude: {name}'}:
             return 'exclude'
-    # Explicit approved statement naming the entire target.
+                                                           
     if decision.action == 'approve':
         if choice == f'include: {name}':
             return 'include'
         if choice == f'exclude: {name}':
             return 'exclude'
-        # Starter fixture's payment model: only exact, self-contained choices.
+                                                                              
         if name == 'online payments' and text == 'how should customers pay':
             if choice in {'payment at store only', 'pay at store only'}:
                 return 'exclude'
@@ -98,9 +98,9 @@ def _scope_choice(question: Question, requirement: Requirement, decision: Decisi
     return None
 
 
-# Date wording varies across generated questions; match the field rather than
-# requiring one exact English sentence. Do not equate a feature's date sub-detail
-# with approval of the feature itself.
+                                                                             
+                                                                                 
+                                      
 _UNDECIDED = {'defer', 'not sure', 'not sure yet', 'not decided', 'not decided yet',
               'undecided', 'decide later', 'tbd', 'to be decided', 'to be determined',
               'unknown', "i don't know", 'i do not know', 'not finalized', 'not finalised'}
@@ -121,8 +121,8 @@ def _date_topic(text: str) -> str | None:
 
 def _date_field_matches(q: Question, field: str) -> bool:
     name = normalize(field).rstrip('.!?')
-    # Recognize standalone scheduling fields, not feature descriptions such as
-    # "Online registration and launch date" or "Payment gateway".
+                                                                              
+                                                                 
     standalone = re.fullmatch(
         r'(?:(?:preferred|target|expected|planned|final|exact|specific|project|website|platform|application|app|event|fest|festival|product|system|official) +)*'
         r'(?:launch(?: date| deadline| timeline| schedule)?|go[ -]?live(?: date| deadline)?|release(?: date| deadline)?|deadline|timeline|due date|completion date|target date|delivery date|event date|fest date|festival date)'
@@ -150,7 +150,7 @@ def _field_resolution(q: Question, req: Requirement, d: Decision, label: str | N
     if q.answer_type == 'date' and _date_field_matches(q, req.description):
         def date_detail(detail):
             text = normalize(detail).rstrip('.!?')
-            # Only remove date-only details, never approval, dependencies or budget.
+                                                                                    
             text = re.sub(r'^(?:what is (?:the |your )?|confirm |specify |determine |provide |finalize |finalise |the )', '', text)
             return (_date_field_matches(q, text) or bool(re.fullmatch(
                 r'(?:exact|specific|final|preferred|target|confirmed) date(?: (?:not (?:specified|decided|finalized|finalised)|needed|required))?', text)))
@@ -159,9 +159,9 @@ def _field_resolution(q: Question, req: Requirement, d: Decision, label: str | N
         return None
     if exact and q.answer_type in ('date', 'number', 'text'):
         return list(req.unresolved)
-    # Recognize ordinary standalone decision fields, even when the extraction
-    # agent put a wording such as "delivery method not specified" in unresolved.
-    # A model's field hint alone must not approve arbitrary feature scope.
+                                                                             
+                                                                                
+                                                                          
     field_like = bool(re.search(r'\b(?:methods?|modes?|types?|models?|polic(?:y|ies)|budget|currency|languages?|formats?|deadline|date|radius|duration|capacity|frequency|schedule|amount|limit|preferences?|permissions?|roles?|approach|mechanism|strategy|rules?|criteria|requirements?|workflow|process|channels?|timing|location|area|providers?|targets?)\b', field))
     named_field = field_like and bool(re.search(r'(?<!\w)' + re.escape(field) + r'(?!\w)', normalize(q.text)))
     if (field_like and (q.resolution_hint == 'field' or named_field)
@@ -169,14 +169,14 @@ def _field_resolution(q: Question, req: Requirement, d: Decision, label: str | N
             and normalize(label).rstrip('.!?') not in {'yes', 'no', 'include', 'exclude', 'not required', 'none'}
             and not re.match(r"^(?:no |not |without |exclude |disable |do not |don't |maybe |possibly |perhaps )", normalize(label))
             and not re.match(r'^(?:if |assuming |suppose |in case )', normalize(q.text))):
-        # A typed date for an unrecognized feature is a sub-detail unless the
-        # question explicitly names its field. Keep it as a rule instead.
+                                                                             
+                                                                         
         if q.answer_type == 'date' and not exact:
             return None
         if not req.unresolved:
             return []
-        # Conservative lexical matching removes only the uncertainty about
-        # the field itself. Other details require explicit review.
+                                                                          
+                                                                  
         aliases = {'methods':'method','mode':'method','modes':'method','approach':'method',
                    'mechanism':'method','fulfilment':'delivery','fulfillment':'delivery',
                    'policies':'policy','preferences':'preference','options':'option',
@@ -187,7 +187,7 @@ def _field_resolution(q: Question, req: Requirement, d: Decision, label: str | N
         field_words = tokens(field)
         def same_field(detail):
             words = tokens(detail)
-            # Never match a vacuous or broader detail to a field.
+                                                                 
             return bool(words and field_words and words <= field_words)
         remaining = [detail for detail in req.unresolved if not same_field(detail)]
         if len(remaining) < len(req.unresolved):
@@ -239,8 +239,8 @@ def process_decision(state: ProjectState, decision: Decision) -> ProjectState:
         if previous == d:
             return state.model_copy(deep=True)
         raise ValueError('Decision ID already used for a different answer.')
-    # A previously recorded answer may be explicitly promoted to a full
-    # resolution without changing the original answer or erasing its history.
+                                                                       
+                                                                             
     prior = next((x for x in reversed(state.decisions) if x.question_id == question.id), None)
     review = bool(question.status == 'answered' and prior and prior.action == 'approve'
                   and d.action == 'approve' and type(d.answer) is type(prior.answer) and d.answer == prior.answer
@@ -281,8 +281,8 @@ def process_decision(state: ProjectState, decision: Decision) -> ProjectState:
             _confirm(req, d, label, resolution.polarity)
             req.unresolved = []
             if review:
-                # Remove only the redundant derived row if nothing else refers
-                # to it. The original answer remains in the decision history.
+                                                                              
+                                                                             
                 old_id = stable_id('REQ-DEC', prior.id, q.id)
                 referenced = any(old_id in x.requirement_ids for x in new.questions + new.decisions) or any(
                     old_id in (x.prerequisite_id, x.dependent_id) for x in new.dependencies)
@@ -300,7 +300,7 @@ def process_decision(state: ProjectState, decision: Decision) -> ProjectState:
         req.unresolved = [x for x in req.unresolved if x not in resolution.details]
     if direct is not None:
         req = selected[0]
-        # A separate question must not silently reverse a confirmed decision.
+                                                                             
         if req.status == 'confirmed' and req.polarity not in ('undecided', direct):
             raise ValueError('Decision conflicts with an existing confirmed scope; review it explicitly.')
         if req.status != 'confirmed' or req.polarity != direct:
@@ -308,7 +308,7 @@ def process_decision(state: ProjectState, decision: Decision) -> ProjectState:
         if direct == 'exclude':
             req.unresolved = []
     elif d.action == 'approve':
-        # Do not turn an answer about a sub-detail into approval of the whole feature.
+                                                                                      
         if any(r.status == 'confirmed' and r.polarity == 'exclude' for r in selected):
             raise ValueError('Answer targets an excluded requirement; review it explicitly.')
         req = selected[0] if len(selected) == 1 else None
@@ -318,8 +318,8 @@ def process_decision(state: ProjectState, decision: Decision) -> ProjectState:
             _confirm(req, d, label, 'include')
             req.unresolved = remaining
         else:
-            # The approved rule is a separate record. Suggested implications remain proposals.
-            # A parent with open sub-details remains unchanged unless a known field is resolved.
+                                                                                              
+                                                                                                
             description = f'{q.text.rstrip()} — {label}'
             rid = stable_id('REQ-DEC', d.id, q.id)
             if any(r.id == rid for r in new.requirements):
@@ -330,7 +330,7 @@ def process_decision(state: ProjectState, decision: Decision) -> ProjectState:
             if (req and normalize(req.description) == 'online cake ordering'
                     and normalize(q.text).rstrip('.!?') == 'how should orders be confirmed'):
                 req.unresolved = [x for x in req.unresolved if normalize(x) != 'order confirmation method']
-    # Rejecting an interpretation/scenario without selecting another is not a scope exclusion.
+                                                                                              
     q.status = 'answered'
     new.decisions.append(d)
     return new

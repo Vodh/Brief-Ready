@@ -126,7 +126,7 @@ class Workflow:
             if self.engines.combined is not None:
                 _merge_question_output(project, self.engines.combined(project.model_copy(deep=True)))
             else:
-                # Mock engines only: retain fixture behaviour without a cloud call.
+                                                                                   
                 for fn in (self.engines.questions, self.engines.interpretations, self.engines.scenarios):
                     _merge_question_output(project, fn(project.model_copy(deep=True)))
         except LLMError as exc:
@@ -142,7 +142,7 @@ class Workflow:
         data = {'project': project.model_copy(deep=True)}
         if data['project'].intelligence_pending:
             data.update(self.combined(data))
-        # Stop after the first repeated failure; don't burn quota retrying every turn.
+                                                                                      
         for did in list(data['project'].pending_adaptive_ids):
             if data['project'].intelligence_pending:
                 break
@@ -242,7 +242,7 @@ class Workflow:
         if self.compiled is not None:
             return self.compiled.invoke(data)['project']
 
-        # Explicit reference runner for offline tests when LangGraph is unavailable.
+                                                                                    
         is_new_project = decision is None
         if is_new_project:
             data.update(self.extract(data))
@@ -252,9 +252,9 @@ class Workflow:
                 return data['project']
             if data['route'] == 'rank':
                 return self.rank(data)['project']
-        # Initial clarification generation runs only for a new project. After an
-        # answer, Person 2's adaptive generator (if applicable) supplies follow-ups;
-        # the initial set is not regenerated on every turn.
+                                                                                
+                                                                                    
+                                                           
         nodes = [self.interpretations, self.scenarios] if self.profile == "advanced" else []
         if is_new_project:
             nodes.append(self.combined if self.profile == "optimized" else self.questions)

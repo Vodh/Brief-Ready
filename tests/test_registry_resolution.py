@@ -33,7 +33,7 @@ def test_paraphrased_date_updates_original_registry(wording):
     state = DEMO.model_copy(deep=True)
     q = question(state, 'Q-DATE')
     q.text = wording
-    q.resolution_hint = 'rule'  # even if a model omits the field hint
+    q.resolution_hint = 'rule'                                        
     state = process_decision(state, answer(q.id, '2027-02-15'))
     r = item(state, 'R-DATE')
     assert r.status == 'confirmed' and r.source == 'client_decision'
@@ -123,7 +123,7 @@ def test_record_only_and_explicit_review_of_old_answer(tmp_path):
     assert r.status == 'confirmed' and r.evidence == '2027-02-15' and r.decision_id == 'D2'
     assert len(s.requirements) == len(DEMO.requirements)
     assert [d.id for d in s.decisions] == ['D1','D2']
-    assert svc.submit_answer(pid,second) == s  # retries remain idempotent
+    assert svc.submit_answer(pid,second) == s                             
     assert r.description in svc.generate_brief(pid).semantic_lock.must_implement
 
 

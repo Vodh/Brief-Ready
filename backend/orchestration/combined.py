@@ -41,7 +41,7 @@ def combined_questions(state: ProjectState):
     }
     result = generate_structured(PROMPT + json.dumps(payload, ensure_ascii=False, separators=(',', ':')), CombinedResult)
     filtered = validate_initial_questions(result.clarification, targets)
-    # Use the established validators; no new route may bypass them.
+                                                                   
     working = state.model_copy(deep=True)
     initial_ids = {q.id for q in working.questions}
     merge_questions(working, [q for item in filtered.questions if (q := _shared_question(item)) is not None][:6])

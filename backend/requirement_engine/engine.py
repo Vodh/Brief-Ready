@@ -65,8 +65,8 @@ def analyze_requirements(prompt: str) -> list[Requirement]:
         requirements.append(validate_evidence(req, prompt))
     if not requirements:
         raise ValueError("No usable requirements extracted.")
-    # Coverage safety net, NOT proof that the original text omitted the area.
-    # Missing here means no matching row was extracted; ask the user to verify.
+                                                                             
+                                                                               
     for area, label in BASELINE_AREAS.items():
         if area not in seen_areas:
             requirements.append(Requirement(
@@ -84,7 +84,7 @@ def analyze_requirements(prompt: str) -> list[Requirement]:
     review = generate_structured(
         CRITIC_PROMPT + json.dumps(payload, ensure_ascii=False), CriticResult
     )
-    # No verdict or duplicate verdict means unverified. Critic can only downgrade.
+                                                                                  
     grouped: dict[str, list[CriticVerdict]] = {}
     for verdict in review.verdicts:
         grouped.setdefault(verdict.id, []).append(verdict)
