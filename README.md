@@ -5,7 +5,7 @@
 BriefReady turns one vague project request into an evidence-backed, editable brief for freelancers and small teams.
 **AI reads. Code checks. People decide.**
 
-**Live demo:** https://brief-ready-xl64.onrender.com. It runs on a free plan: the first visit after 15 idle minutes takes
+**Live demo:** https://briefready-mgo2.onrender.com/ It runs on a free plan: the first visit after 15 idle minutes takes
 about a minute to wake up. Use synthetic requests only.
 
 You paste one client request. BriefReady:
