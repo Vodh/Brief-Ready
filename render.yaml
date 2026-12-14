@@ -1,0 +1,28 @@
+# Render Blueprint: one free web service built from the Dockerfile (API + app on one origin).
+# Render asks for the values marked `sync: false` when you create the Blueprint; they are stored as
+# secrets in Render and never in this repo. Model names follow .env.example; change them in the Render
+# dashboard if the providers retire them.
+services:
+  - type: web
+    name: briefready
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_REASONING_EFFORT
+        value: low
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: LLM_PROVIDER_ORDER
+        value: gemini,groq,fixture
+      - key: LLM_TEMPERATURE
+        value: "0.1"
+      # Optional: the team's Google Form for site feedback. Unset: the feedback section stays hidden.
+      - key: FEEDBACK_FORM_URL
+        sync: false

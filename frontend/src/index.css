@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "./design/design.css";
+
+/* The approved design's palette (coolors e63946-f1faee-a8dadc-457b9d-1d3557), mapped onto the
+   colour scales the components use: "slate" becomes the Prussian-blue neutrals and "violet" the
+   cerulean accent. Text shades keep at least 4.5:1 contrast on white. */
+@theme {
+  --color-slate-50: #f1faee;
+  --color-slate-100: #e2f0ee;
+  --color-slate-200: #d3e8e9;
+  --color-slate-300: #bcd9db;
+  --color-slate-400: #8fb5c6;
+  --color-slate-500: #557489;
+  --color-slate-600: #4f6b80;
+  --color-slate-700: #3d5a73;
+  --color-slate-800: #2a4565;
+  --color-slate-900: #1d3557;
+  --color-slate-950: #142640;
+
+  --color-violet-50: #eef7f8;
+  --color-violet-100: #e3f2f3;
+  --color-violet-200: #c9e4e6;
+  --color-violet-300: #a8dadc;
+  --color-violet-400: #7fb0c8;
+  --color-violet-500: #5a8fb0;
+  --color-violet-600: #457b9d;
+  --color-violet-700: #3d6f8e;
+  --color-violet-800: #2f5a75;
+  --color-violet-900: #1d3557;
+  --color-violet-950: #142640;
+
+  --color-fuchsia-500: #e63946;
+  --color-fuchsia-600: #d62839;
+
+  --color-brand-red: #e63946;
+  --color-brand-button: #d62839;
+  --color-brand-honeydew: #f1faee;
+  --color-brand-powder: #a8dadc;
+  --color-brand-cerulean: #457b9d;
+  --color-brand-link: #3d6f8e;
+  --color-brand-navy: #1d3557;
+  --color-brand-line: #d3e8e9;
+  --color-brand-muted: #4f6b80;
+
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-display: Verdana, Geneva, "DejaVu Sans", sans-serif;
+  --font-hand: "Ink Free", "Segoe Print", "Comic Neue", cursive;
+  --font-syne: Syne, Verdana, sans-serif;
+  --font-caveat: Caveat, cursive;
+}
+
+:root {
+  color-scheme: light;
+  font-family: var(--font-sans);
+}
+
+/* Phones: nothing may push the page sideways (wide waves, animations), and iOS must not
+   inflate text in landscape. */
+html,
+body {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-brand-honeydew);
+  color: var(--color-brand-navy);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  [role="tab"]:focus-visible {
+    outline: 3px solid #3d6f8e;
+    outline-offset: 3px;
+  }
+}
+
+/* iPhones zoom into any field whose text is under 16px and stay zoomed in: keep fields at 16px
+   on small screens. */
+@media (max-width: 639px) {
+  input:not([type="radio"]):not([type="checkbox"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Smooth scrolling only for people who have not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

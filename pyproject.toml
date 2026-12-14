@@ -1,0 +1,49 @@
+# Tool configuration for the BriefReady backend (lint, format, type-check) and package metadata.
+# Dependencies live in requirements.txt / requirements-dev.txt; tests are configured in pytest.ini.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "briefready-backend"
+version = "0.0.1"
+description = "BriefReady API: turns one vague project request into an evidence-backed brief."
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+include = ["backend*"]
+
+[tool.setuptools.package-data]
+"backend.shared" = ["llm/prompts/*.md", "knowledge/*.yaml"]
+"backend.orchestration" = ["templates/*.j2"]
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["backend", "tests"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+    "backend.shared.models.*",
+    "backend.requirement_engine.*",
+    "backend.clarification_engine.*",
+    "backend.decision_engine.*",
+    "backend.orchestration.e10_brief_generator",
+]
+strict = true

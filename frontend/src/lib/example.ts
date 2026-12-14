@@ -1,0 +1,6 @@
+// Synthetic example request. It is byte-identical to backend/tests/fixtures/requests/
+// tech_fest.txt, so the offline demo (saved responses in backend/tests/fixtures/llm_responses/
+// tech_fest_*.json) can answer it. The bakery request stays as the backend test fixture.
+
+export const EXAMPLE_REQUEST =
+  "We want to build an online platform for our college technical fest where students can register for events, participate in competitions and receive certificates.\n\nSome events might be paid, while others will be free. Participants should be able to register individually or as teams, depending on the event. We need a proper approval system for registrations.\n\nEvent coordinators should have their own dashboard to manage participants and results. Students should receive notifications about important updates.\n\nThe platform should handle a large number of students without slowing down. Payments should be secure, and refunds should be available if necessary.\n\nWe also want a leaderboard and some way to verify participants on the day of the event.\n\nThe website should look modern, be mobile-friendly and be ready before the fest. We haven't finalized the budget or the exact launch date yet.";

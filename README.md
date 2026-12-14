@@ -1,224 +1,322 @@
-> **Using v0.5 (optimized workflow)?** Start with [START_HERE.md](START_HERE.md). It replaces the older setup instructions. The existing core and advanced profiles still work.
+# BriefReady (Team Alt F4)
 
-# BriefReady: integrated adaptive MVP
+> No assumptions disguised as requirements.
 
-BriefReady takes a client request and turns it into a project spec where every requirement points back to its evidence. Along the way it:
+BriefReady turns one vague project request into an evidence-backed, editable brief for freelancers and small teams.
+**AI reads. Code checks. People decide.**
 
-- asks clarification questions,
-- explores other ways the request could be read, plus edge-case business rules,
-- records each decision a human makes, and
-- produces a draft you can edit.
+**Live demo:** https://brief-ready-xl64.onrender.com. It runs on a free plan: the first visit after 15 idle minutes takes
+about a minute to wake up. Use synthetic requests only.
 
-The four original backend components and their public interfaces are unchanged. There's also a small HTML/CSS/JavaScript interface, served from the same origin as the API, so you don't need npm, a separate frontend server or a frontend API key.
+You paste one client request. BriefReady:
 
-## Quick start (Windows / VS Code)
+1. Keeps the original text unchanged and shows it next to the review.
+2. Splits it into small requirements. Each one gets a stable ID (`REQ-001`), an exact quote from the request, and a
+   label: **Confirmed**, **Unclear** or **Missing**.
+3. Asks plain-language clarifying questions, grouped as **Missing**, **Unclear** and **Confirmed**, with the most
+   important ones marked. Each question says why it matters and offers a beginner-friendly suggested answer. The
+   suggestion counts only if you press **Use this**.
+4. Lets you approve, reject, defer or edit each item and record the client's answers. Every action can be undone.
+5. **Submit & get my brief** opens an editable brief with a checklist, acceptance criteria and a **Semantic Lock**
+   (Must implement, Must not implement, Must not decide without approval). Copy it, or download it as Markdown or as a
+   PDF file (built in the browser; rupee amounts read "Rs." in the PDF). Unanswered questions stay "To be confirmed", with the suggestion shown
+   as "AI suggestion, not agreed".
 
-Extract the ZIP into a **new** folder and open the inner `BriefReady` directory (the one that contains `backend`, `frontend`, `tests` and `requirements.txt`).
+A **Help & guide** section at the bottom of every page (or the **❓ Help** button in the header) explains each step and
+every button.
 
-A few things to watch for:
+## Quick start (macOS)
 
-- **Don't** unzip this over your old working project. You'll overwrite your team's changes.
-- Keep using your existing `.env` if it works and the credentials are still private.
-- Don't copy a virtual environment to a different path. Virtual environments break when they're moved.
+Needs **Python 3.11+** and **Node.js 22.22 or newer** (24 LTS recommended; the frontend test tools require it). With [Homebrew](https://brew.sh):
 
-From the project root, run:
-
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pytest -q -rs
+```bash
+brew install python@3.13 node          # skip if you already have both
 ```
 
-Already have a working virtual environment somewhere else? You can run its Python by absolute path instead of making a new one. You need Python 3.11 or newer. The offline test suite doesn't need a Gemini key.
+Then, from the project folder (`Brief-Ready/`):
 
-### 1. Offline interactive demo (try this first)
-
-```powershell
-$env:BRIEFREADY_MODE = "mock"
-$env:BRIEFREADY_WORKFLOW = "optimized"
-$env:BRIEFREADY_USE_LANGGRAPH = "true"
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt     # backend + test tools
+cp .env.example .env                    # optional: add a free Gemini or Groq key (see PROVIDER_SETUP.md)
+(cd frontend && npm ci)                 # frontend packages, exactly as locked in package-lock.json
+./scripts/dev.sh                        # backend on :8000 + frontend on :5173
 ```
 
-Open **http://127.0.0.1:8000/**. The Swagger docs are at `/docs`.
+Open **http://localhost:5173**. Stop both servers with `Ctrl+C`.
 
-A walkthrough of the demo:
+You don't need a key to try it. Click **Try the example** (a synthetic request for a college tech fest platform) and,
+without a working key, the app runs on saved model responses. The app says so on screen. Any other request needs a
+live provider.
 
-1. **Load the demo.** Click **Load demo request**, then **Analyze request**. The new bakery fixture includes questions about fulfilment and launch date, a parallel-reality card and an inventory scenario. The delivery-radius question starts out inactive.
-2. **Watch a question switch on.** On the fulfilment question, choose **Home delivery only**, keep **Automatically resolve direct field / scope answers** selected, and submit. The registry records your answer and the radius question becomes active.
-   To see the opposite case, start a fresh demo project and pick **Pickup only**. The radius question stays inactive, and the requirement the AI suggested for it is marked not applicable.
-3. **Trigger a follow-up.** On the Parallel Reality card, select **Owner approval**. Choose **Resolve selected existing details only**, tick **Order confirmation method**, and submit. A new question appears asking how long an order can stay pending.
-   On a fresh project, choosing **Instant confirmation** gives you a stock-availability follow-up instead.
-4. **Answer a scenario and defer a question.** When you answer a scenario, only the business rule you chose is recorded, not the technical implications it suggests. For the launch date, choose to decide later, then come back and enter a date. The original Launch date requirement should then be confirmed automatically, with your approved date as its evidence.
-5. **Check everything else.** Look at the live registry, question history, Semantic Lock and deliverable checklist. Edit the Markdown draft, save it, then copy or download it. To check that data persists, copy the project ID, reload the page and load the project by its ID.
+## How it works
 
-**What mock mode is and isn't.** Mock mode only accepts two inputs: the original starter bakery fixture and the new interactive bakery fixture. The UI clearly shows it's offline. The generated content comes from fixtures, but the rest is real: the Python decision and condition logic, SQLite and the API endpoints. Mock mode never calls Gemini, and live mode never quietly falls back to mock data. The original fixtures and standalone scripts are still included.
-
-**If LangGraph won't install,** set `$env:BRIEFREADY_USE_LANGGRAPH = "false"`. This uses a reference runner with the same workflow nodes, which is useful for troubleshooting, but it is **not** a LangGraph run. Use `true` for your actual hackathon workflow.
-
-### 2. Live mode
-
-Stop the previous server with Ctrl+C. If you don't already have a `.env` file, copy `.env.example` to `.env` and fill in your provider keys and model IDs (START_HERE.md has the details). Keep that file private. Don't upload it, show it to guests or paste the key into the UI. No Gemini model name is hardcoded anywhere in the project.
-
-```powershell
-$env:BRIEFREADY_MODE = "live"
-$env:BRIEFREADY_WORKFLOW = "optimized"
-$env:BRIEFREADY_USE_LANGGRAPH = "true"
-.\.venv\Scripts\python.exe -m scripts.check_shared_llm
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+paste ─► EXTRACT (LLM) ─► VALIDATE (code) ─► REGISTER ─► CLARIFY (LLM questions, ranked by code)
+                                  ▲                                │
+                                  └──── HUMAN_REVIEW (you) ◄───────┘ ─► LOCK ─► EXPORT (brief)
 ```
 
-Go to http://127.0.0.1:8000/ and paste in a new request. Try something other than the bakery, for example a registration website for a technical festival.
+- **The LLM only proposes.** One call extracts candidate requirements and one call writes questions. Python code
+  then checks every quote character by character against the original request and fixes or rejects its position.
+- **Nothing is Confirmed without proof.** An item is Confirmed only with a validated exact quote or a recorded
+  client answer. Vague words ("modern", "soon", "maybe") keep an item Unclear. Missing items never get a quote.
+- **AI suggestions are labelled.** Every record says where it came from: client quote, client answer, user edit or
+  AI suggestion. Only the first three can reach the brief. Suggested answers to questions are never filled in for
+  you: an unanswered question stays "To be confirmed" in the brief, with the suggestion labelled as not agreed.
+- **Changes never delete.** When an answer changes, the items that depend on it are flagged for review. History is kept.
+- **The request is untrusted data.** It is wrapped in delimiters in every prompt. The LLM has no tools and takes no
+  actions. If the request contains text that looks like an instruction to the AI ("ignore all previous
+  instructions"), code marks any item quoted from that sentence as Unclear and flags it for review.
 
-How a live session works:
+Three extra features build on this core. Each one is a reversible decision:
 
-- **Each answer you accept runs another turn of the workflow.**
-- **Gemini suggests and Python checks.** Gemini proposes questions, interpretations and scenarios, and Python validates and ranks them.
-- **Approved answers record the business rule you actually picked.**
-- **Some answers resolve their requirement automatically.** Direct field and scope answers do this where supported. For any other answer, choose full or detail resolution yourself.
-- **Results vary from run to run.** The model's output is probabilistic. If it doesn't find a useful interpretation or scenario, it may skip generating one.
-- **Saved work survives later failures.** In optimized mode, verified requirements and approved answers stay saved even if the next round of question generation fails. Retry pending questions from the workspace.
-- **Early failures need a fresh retry.** If the initial extraction or the evidence critic fails, you'll need to retry the input itself. The legacy advanced and core profiles still fail the way they did before.
+- **Meanings (Parallel Reality):** two or three possible readings of an item. You choose the one the client meant.
+- **Scenarios:** "two customers order the last cake" style cards. The client's choice becomes a business rule plus
+  one follow-up question.
+- **Contradictions and change impact:** an answer that conflicts with the request is flagged. Changing a key decision,
+  such as online payment versus paying in person, flags the items that depend on it.
+- **What-if previews:** "Compare answers" shows what each possible answer would change (items settled, questions
+  no longer needed, conflicts, checklist lines) before anything is recorded.
+- **Easier follow-ups:** when an answer is too vague ("not sure", "maybe in summer"), code asks an easier follow-up:
+  choices, then two choices, then a yes/no proposal. After three rounds the point stays open.
 
-**Saving API calls.** To reduce API calls, set `$env:BRIEFREADY_WORKFLOW = "core"` and restart. New projects then skip the interpretation and scenario cards. Questions already saved in existing projects are kept. The core path still does extraction, evidence checking, clarification, adaptive ranking and brief generation.
+The workspace walks through all of this one step at a time; "All questions" shows the full list instead.
 
-Live and mock modes use separate databases, and the profile is chosen when the server starts.
+The 11 components, the API and the production setup are described in [docs/architecture.md](docs/architecture.md).
 
-## What's new in this release
+## Architecture
 
-- **Conditional questions** (`backend/shared/conditions.py`). There's now a safe, predictable way to say "only ask this question if…". A condition is a string holding a JSON array of exact parent option IDs, for example `'["delivery","both"]'`. Boolean parents use `"true"` or `"false"`, and a single exact option ID also works. The parent's answer has to be an approved, substantive one.
-  - Anything questionable fails closed: unknown parents, free-text conditions, circular links, unapproved parents and values that don't match.
-  - Inactive questions stay in the history.
-  - If a candidate requirement only applies under branches that were explicitly answered "no", it's marked not applicable instead of being silently excluded.
-- **Question state and ranking** (`orchestration/state.py`, `live_adapters.py`).
-  - Question history is kept and conditions are evaluated.
-  - Resolved or excluded questions become inactive.
-  - ID clashes within the same batch are remapped.
-  - Priority is recalculated as `(D+1) * impact * risk / effort`, where D is the number of distinct unresolved requirement IDs reachable through the recorded dependency links. This score is a rule of thumb, not a guarantee of the best order, and no hard implementation prerequisites are invented.
-- **Clarification engine.**
-  - In integrated mode, the first questions also cover unresolved details of confirmed requirements.
-  - When it generates follow-ups, it sees every earlier question and approved answer, including interpretation and scenario choices.
-  - The adapter filters out excluded and not-applicable requirements, and offers review questions for any gaps nothing else covers.
-  - Conditions must use exact IDs.
-  - AI suggestions never change approved requirements.
-- **Approvals** (`decision_engine/approvals.py`).
-  - Custom answers use the format `other:<text>` and are validated, where they're allowed.
-  - Deferred questions can be answered later.
-  - You can explicitly resolve a whole requirement or only some of its details. The original evidence is kept, values are typed and conflicts are checked.
-  - Resolving a hypothetical scenario doesn't sign off a whole feature.
-  - The starter's direct scope and date rules still work, now with broader launch-date wording and standalone field resolution.
-  - Original evidence is kept and the existing requirement ID is reused. Unrelated unresolved details stay pending.
-  - Vague or ambiguous resolutions still need a human to click an explicit control. That's on purpose: handing them to another LLM call could approve scope by mistake.
-- **Semantic Lock and brief generation** (`semantic_lock.py`, `brief_generator.py`). Both now respect explicit resolutions and conditional applicability. Original evidence and decision IDs are preserved, and proposals stay separate from approved decisions.
-- **Workflow graph** (`graph.py`).
-  - There are three profiles: optimized, advanced and core.
-  - Accepted interpretation and scenario answers can lead to adaptive follow-up questions.
-  - Rejected and deferred answers are recorded, and deferred ones can be revisited.
-  - Prioritization and conditions are refreshed every turn.
-- **Frontend** (`frontend/`). A browser UI served by FastAPI that talks to the real endpoints. No live requirement data is hardcoded. The two demo prompt fixtures are kept deliberately separate from live generation.
-- **Editable drafts** (`PUT /projects/{project_id}/brief/edit`).
-  - Your Markdown edits are saved in SQLite with a revision check, kept separate from the generated scope.
-  - If a later decision makes your saved edit out of date, it isn't thrown away. You can load it and reconcile it, but export uses the current generated draft by default.
-  - Editing text doesn't approve scope or change the structured requirement registry.
+The backend is a FastAPI app split by responsibility. Every module is imported from the project root as
+`backend.<package>.<module>`, so **run all commands from `Brief-Ready/`**.
 
-## API
-
-| Method | Endpoint | What it does |
+| Package | Responsibility | Modules |
 |---|---|---|
-| GET | `/` | Interactive browser workspace |
-| GET | `/health` | Health check, plus whether the server is in live or mock mode |
-| POST | `/projects` | Create a project from `{"prompt":"..."}` |
-| GET | `/projects/{project_id}` | Get the saved project state |
-| POST | `/projects/{project_id}/answers` | Record a typed decision |
-| GET | `/projects/{project_id}/brief` | Get the structured brief, plus the generated and saved drafts |
-| PUT | `/projects/{project_id}/brief/edit` | Save `{"markdown":"...","revision":"<draft_revision>"}` (send `null` to reset to the generated text) |
-| GET | `/projects/{project_id}/brief/markdown` | Download your saved edit if it's current, otherwise the generated Markdown |
+| `backend/requirement_engine/` | Turn the request into evidence-backed requirements and rank what to ask | E01 `e01_extraction.py` (extraction, Confirmed/Unclear/Missing, injection guard), E02 `e02_evidence.py` (quote validation, stable IDs), E04 `e04_ranking.py` (question priority) |
+| `backend/clarification_engine/` | Build and check the clarifying questions | E03 `e03_question_form.py` (question form, suggestions, follow-ups for vague answers, answer checks) |
+| `backend/decision_engine/` | Record and reason about decisions | E05 `e05_parallel_reality.py` (meanings), E06 `e06_scenarios.py`, E07 `e07_decisions.py` (approve/reject/defer/edit/undo, conflicts), E08 `e08_dependencies.py` (change impact), E09 `e09_semantic_lock.py`, E12 `e12_what_if.py` (previews) |
+| `backend/orchestration/` | Run the workflow and serve it | E11 `state_machine.py`, E10 `e10_brief_generator.py` + `templates/brief.md.j2`, and the API routes in `api/` |
+| `backend/shared/` | Everything the engines share | `config.py` (settings from `.env`), `paths.py`, `llm/` (Gemini, Groq and saved-response providers, the fallback chain, versioned prompts), `models/` (Pydantic models and enums), `knowledge/` (YAML), `store/session_store.py` (in-memory sessions) |
 
-### Example: resolving a decision explicitly
+`backend/main.py` is the FastAPI entry point: it mounts the routes, CORS, request-size limits and security headers,
+and in production also serves the built frontend. The frontend (`frontend/`) is a React + TypeScript + Vite app. In
+development Vite proxies `/api` to the backend, so the browser never sees an API key.
 
-Always use the real IDs and options your project returns. This mock example records a **whole-field** answer that the human has explicitly confirmed:
+The 11 components, the API and the production setup are described in [docs/architecture.md](docs/architecture.md).
 
-```json
-{
-  "id":"DEC-001",
-  "question_id":"Q-DELIVERY",
-  "answer":"delivery",
-  "action":"approve",
-  "requirement_ids":["R-DELIVERY"],
-  "resolution":{"requirement_id":"R-DELIVERY","mode":"full","polarity":"include","details":[]}
-}
+## Folder structure
+
+```
+Brief-Ready/
+├── README.md · PROVIDER_SETUP.md
+├── requirements.txt          # backend runtime dependencies
+├── requirements-dev.txt      # + pytest, httpx, ruff, black, mypy
+├── pyproject.toml            # ruff / black / mypy settings
+├── pytest.ini                # test settings (run pytest from the root)
+├── .env.example · .gitignore · .dockerignore · Dockerfile · render.yaml
+├── backend/
+│   ├── main.py
+│   ├── requirement_engine/   # E01, E02, E04
+│   ├── clarification_engine/ # E03
+│   ├── decision_engine/      # E05, E06, E07, E08, E09, E12
+│   ├── orchestration/        # E11 state machine, E10 brief generator, templates/, api/
+│   └── shared/               # config, paths, llm/ (+ prompts/), models/, knowledge/, store/
+├── frontend/                 # React + TypeScript + Vite app, unit tests, e2e/ (Playwright)
+├── tests/
+│   ├── conftest.py · helpers.py
+│   ├── unit/                 # one test file per engine and shared module
+│   ├── integration/          # API, pipeline, hardening, eval and live-provider tests
+│   └── mock_data/            # requests/ and llm_responses/ (saved responses; also the demo fallback)
+├── eval/                     # dataset/, fixtures/, reports/, run_eval.py
+├── data/                     # reserved for runtime data (sessions are in memory today)
+├── docs/                     # architecture, decisions, prompts
+└── scripts/                  # dev.sh, check.sh, record_fixture.py
 ```
 
-For a partial answer that settles only one of a requirement's existing unresolved details:
+## Configuration
 
-```json
-{
-  "id":"DEC-002",
-  "question_id":"Q-REALITY",
-  "answer":"manual",
-  "action":"approve",
-  "requirement_ids":["R-ORDER"],
-  "resolution":{"requirement_id":"R-ORDER","mode":"detail","details":["Order confirmation method"]}
-}
+Settings live in **`.env` in the project root**, which git ignores. Copy [.env.example](.env.example) to start. Real
+environment variables override the file. (An older `backend/.env` is still read if it exists.)
+
+| Setting | What it does |
+|---|---|
+| `LLM_PROVIDER_ORDER` | Default `gemini,groq,fixture`. Each provider is tried in turn: on a rate limit (429) the app backs off up to 2 times, then moves to the next. |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Free key from Google AI Studio. |
+| `GROQ_API_KEY`, `GROQ_MODEL` | Free key from console.groq.com (no card needed). We use `openai/gpt-oss-120b`. Its free tier allows few tokens per minute; see Limitations. |
+| `GROQ_REASONING_EFFORT` | Set to `low` for reasoning models such as gpt-oss. Without it they can return empty JSON. |
+
+Step-by-step key setup, model choice and how the fallback works: **[PROVIDER_SETUP.md](PROVIDER_SETUP.md)**.
+
+Model names are never hard-coded. Free-tier models change often, so check each provider's current list.
+
+## Running the parts separately (macOS)
+
+Activate the venv first in each terminal: `source .venv/bin/activate` (from `Brief-Ready/`).
+
+```bash
+# Backend only (API on http://localhost:8000, docs at /docs)
+uvicorn backend.main:app --reload --port 8000
+
+# Frontend only (http://localhost:5173, proxies /api to :8000)
+cd frontend && npm run dev
+
+# Offline demo: force the saved responses even if .env has keys
+LLM_PROVIDER_ORDER=fixture uvicorn backend.main:app --port 8000
+
+# Production-style: one server for the API and the built app (http://localhost:7860)
+(cd frontend && npm run build)
+FRONTEND_DIST=frontend/dist uvicorn backend.main:app --port 7860
 ```
 
-**Choosing how an answer resolves**
+## Tests
 
-- **Automatic resolution.** Leave out `resolution` and keep `record_only` false to get automatic resolution of direct scope or field answers.
-- **Record only.** Set `record_only: true` to store the answer as its own rule without resolving anything automatically.
-- **Explicit resolution.** Explicit full or detail resolution is always available.
-- **Vague answers resolve nothing by themselves.** Ambiguous or compound answers aren't assumed to settle a whole requirement.
-- **Grouped questions record only the rule.** They record the rule that was chosen and don't approve every linked requirement automatically.
+```bash
+source .venv/bin/activate
+pytest -q                                    # backend: unit + integration (no keys needed)
+pytest tests/integration/test_llm_live.py -v # live provider check (uses quota; skips without keys)
 
-**Defer and reject**
+cd frontend
+npm run lint && npm run typecheck && npm run test   # frontend lint, types and unit tests
+npx playwright install chromium                     # once: browser for the e2e tests
+npm run e2e                                         # browser tests + accessibility scan (saved responses)
+cd ..
 
-- `action: defer` takes `null` as its answer.
-- `action: reject` also takes `null`. It doesn't exclude a feature automatically unless the question was explicitly about scope.
+./scripts/check.sh                           # everything above, in order
+```
 
-**Answer formats**
+The backend and e2e tests use saved responses (`LLM_PROVIDER_ORDER=fixture` or the fixture provider directly), so
+they need no API key and spend no quota.
 
-- Single-choice answers use option IDs.
-- Multi-choice answers use an array.
-- Custom answers use `other:Your text`, and only when `allow_other` is true.
+## Evaluation
 
-**Fixing an unresolved requirement**
+`eval/run_eval.py` runs the pipeline and a plain single-prompt baseline on 6 synthetic, hand-labelled requests. They
+include a prompt-injection attempt, typos, conflicting dates and an almost empty request.
 
-Earlier answers can't be undone automatically, so the decision trail stays intact. Say an earlier answer was recorded but the one requirement it's linked to is still unresolved:
+```bash
+.venv/bin/python eval/run_eval.py --provider fixture   # or gemini / groq (live)
+```
 
-1. Expand **Inactive questions & decision history**.
-2. Click **Confirm linked requirement** (or **Confirm exclusion**, if that fits).
+Live run on Gemini (gemini-3.5-flash-lite), 2026-12-06:
 
-This sends the same answer again with explicit full resolution under a new decision ID. The earlier decision stays in place, and the backend refuses any attempt to change the earlier answer this way.
+| Metric | BriefReady | Single prompt |
+|---|---|---|
+| Confirmed items without real support (target 0) | **0 of 31** | 6 of 35 (17%) |
+| Exact quotes | 100% | 100% |
+| Unclear items found (recall) | 92% | 17% |
+| Critical gaps covered by the top 5 questions | 59% | 12% (generic list) |
+| Change-impact flags correct | 14 of 14 | n/a |
 
-**General rules**
+Read these numbers with care:
 
-- Give every new answer its own decision ID.
-- Inactive questions can't be answered.
-- API errors come back as 422, 404, 409 or 503, depending on what went wrong.
+- The labels are drafts written with AI help and still need human review.
+- Six requests is a small set.
+- Missing precision is 40%, mostly because the labels list only some missing areas.
+- We have not measured time or cost saved.
 
-## Testing and limitations
+A live run on Groq (`openai/gpt-oss-120b`) on the same day was less reliable:
 
-**Testing**
+- **Only 2 of the 6 requests completed.** The free tier's per-minute token limit stopped the others.
+- **The prompt-injection case broke the evidence rules.** The model extracted the injected sentence ("the site
+  includes an online shop with 500 products") as a Confirmed requirement. The quote check passed it, because those
+  words really are in the request. Gemini did not do this.
+- On the 2 completed requests, there were 0 unsupported Confirmed items for the bakery request (5 Confirmed).
+- **Fix:** we added an injection guard in code (see How it works). A live rerun of the injection case on Groq showed
+  the injected item as Unclear and flagged, with 0 unsupported Confirmed items.
 
-- `python -m pytest -q -rs` runs all the original regression tests plus the new adaptive workflow tests. The two LangGraph tests need the real package installed. `RELEASE_NOTES.md` has the exact results from the packaging environment.
-- If you have Node installed, `node --check frontend/app.js` checks the JavaScript syntax. You don't need Node to run the app.
-- The older READMEs from the four-person team and the backend completion notes describe the earlier version. Follow this README for run instructions.
+Full reports are written to `eval/reports/`.
 
-**Still to verify locally**
+## Deploy (Render, free)
 
-- How well Gemini performs in live mode.
-- Real LangGraph execution in the final version.
-- Full browser interaction.
+The repository includes a Render Blueprint ([render.yaml](render.yaml)). It describes one free web service built from
+the [Dockerfile](Dockerfile): one container serving the API and the app.
 
-**Limitations**
+1. Push this repository to GitHub. A private repository works.
+2. At dashboard.render.com, choose **New → Blueprint** and select the repository.
+3. When Render asks for `GROQ_API_KEY`, paste your Groq key. Keys are stored in Render, never in the repository.
+   To use Gemini as well, add `GEMINI_API_KEY` later under the service's **Environment** settings.
+4. Click **Apply**. Render builds the image, and the app runs at `https://<service-name>.onrender.com`.
 
-- **The model can get things wrong.** It may suggest imperfect conditions, questions or implications. Validation and explicit human decisions reduce errors but don't eliminate them.
-- **The condition language is deliberately small.** It handles OR over one parent's answer IDs, and parents can be chained. Arbitrary natural-language conditions can't be run.
-- **Custom answers may need a follow-up** before a branch can be picked.
-- **There's no free undo** for confirmed decisions.
-- **It isn't ready for public use.** There's no authentication, no multi-tenant isolation and no public deployment. Keep the service on loopback (127.0.0.1), and don't use real private client information in demos.
+If you create the service as a plain **Web Service** instead of a Blueprint, Render ignores `render.yaml`. Add
+`GROQ_API_KEY`, `GROQ_MODEL` and `GROQ_REASONING_EFFORT` under **Environment** yourself. The other settings are built
+into the image.
 
-**Before you share or submit**
+**Feedback section (optional).** The landing page can link to a Google Form where visitors say what they think of
+the site. Create the form in Google Forms, copy its share link (`https://forms.gle/...` or
+`https://docs.google.com/forms/...`), and set it as `FEEDBACK_FORM_URL` under the service's **Environment**
+settings. Render restarts the service, and the "Tell us how BriefReady did" section appears above the footer.
+Without it, or with any link that is not a Google Form, the section stays hidden. Answers are stored in the form
+owner's Google account, not by BriefReady.
 
-- Keep `.env`, `.venv` and local SQLite files out of source ZIPs. Existing `.env` files and databases aren't included in this package.
-- For event submission, follow your hackathon's rules on build windows and disclosing AI assistance.
+Notes on the free plan:
+- The service sleeps after 15 minutes without visits, and the next visit takes about a minute to wake it.
+- Sessions live in memory, so they are lost when the service sleeps or restarts.
+- Hugging Face Spaces was the first choice, but Docker Spaces now need a paid plan (see docs/decisions.md).
+
+**Docker (any host).** The same image runs anywhere:
+
+```bash
+docker build -t briefready .
+docker run --rm -p 7860:7860 --env-file .env briefready   # http://localhost:7860
+```
+
+## Limitations
+
+Known gaps, so nobody assumes more than is built:
+
+- **The free hosting sleeps.** On Render's free plan, the first visit after 15 idle minutes takes about a minute, and
+  sessions are lost when it sleeps.
+- **Gemini keys in the new "AQ." format are rejected by Google** (401) for us. Others report the same. The app falls
+  back to Groq automatically.
+- **Groq's free tier is rate-limited.** gpt-oss-120b allows few tokens per minute. Several analyses in quick
+  succession hit 429 errors, and the app's short back-off does not wait out the one-minute window.
+- **The injection guard is a phrase list.** It catches common wordings like "ignore all previous instructions", in
+  the same sentence as the injected item. A reworded instruction, or one spread over several sentences, can still get
+  through if the model obeys it. The phrase list is in `backend/shared/knowledge/injection_phrases.yaml`. Review
+  Confirmed items before you approve them.
+- **Sessions live in memory.** A restart or the 2-hour timeout loses them. There are no accounts and no database, on purpose.
+- **Text input only**, in English, up to 5,000 characters.
+- **Meanings (E05) only partly meets its target example.** The model's readings for "place orders online" differ from
+  the plan's *instant confirmation vs approval-based request*. We kept the real output instead of steering the prompt.
+- **Readings are also offered for Confirmed items that are still pending**, and some are not useful.
+- **Scenario cards are linked to items by trigger words**, which is too broad. The trigger words need tuning.
+- **Contradictions are found by keyword lists**, so paraphrases are missed. Opposite style words ("modern" vs
+  "classic") come from a short hand-made list in `backend/shared/knowledge/opposite_terms.yaml`, which tolerates one-letter
+  typos but not synonyms.
+- **Project types are a hand-made list.** Only online stores get extra standard questions so far
+  (`backend/shared/knowledge/project_types.yaml`); other kinds of project rely on the AI's questions plus one question per
+  open item.
+- **Client answers are not spell-corrected.** They are evidence, so their words are kept. Answer boxes use the
+  browser's spell-check, and the brief can be edited before export.
+- **Two different dates are always flagged as a conflict**, even legitimate milestones (soft launch vs launch). Asking
+  is the intended behaviour.
+- **"Vague answer" detection is a word list** (`backend/shared/knowledge/answer_checks.yaml`). It catches "not sure",
+  "maybe" and date or number questions answered without one, not every unhelpful answer.
+- **What-if previews show direct effects only** (one level of dependencies, the same as the rest of the app).
+- **Answers are type-checked but not sense-checked.** For example, a client can answer with a date in the past.
+  (Suggested dates in the past are dropped.)
+- **The copied Markdown brief keeps the request text unescaped**, so quotes stay exact. A Markdown viewer that renders
+  raw HTML would render any HTML that was in the request.
+- **Accessibility:** every screen passes an automated WCAG 2.1 AA scan and works by keyboard. It has not been tested
+  with a real screen reader yet.
+- **Evaluation labels are drafts.** See the Evaluation section above.
+
+Reasons and dates for every decision are in [docs/decisions.md](docs/decisions.md).
+
+## Docs
+
+
+- [PROVIDER_SETUP.md](PROVIDER_SETUP.md): Gemini, Groq and saved-response setup
+- [docs/architecture.md](docs/architecture.md): components, data flow, API, production setup
+- [docs/decisions.md](docs/decisions.md): every decision with date, reason and approver
+- [docs/prompts.md](docs/prompts.md): prompt versions and why they changed
+- [docs/ai-disclosure.md](docs/ai-disclosure.md): every AI tool, API and library used
+
+## Team
+
+| Member | Role |
+|---|---|
+| Vilohit Pandey | Project lead and product strategy |
+| Vihaan Saha | Implementation and feasibility |
+| Tvisha Agrawal | Research and innovation |
+| V Harshith | Product workflow and feature design |

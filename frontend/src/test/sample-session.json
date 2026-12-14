@@ -1,0 +1,1022 @@
+{
+  "session": {
+    "session_id": "test-session",
+    "original_text": "Hi! We're a small family bakery and we'd like a modern website so customers can see our cakes and place orders online. It should have a menu page and an about page with our story, and maybe a blog later. We need it done quickly, ideally by March 3 because that's our anniversary sale. Our nephew will send the photos. Customers should be able to pay when they order. Oh, and the launch should be on March 10 at the latest.",
+    "analysis_text": "Hi! We're a small family bakery and we'd like a modern website so customers can see our cakes and place orders online. It should have a menu page and an about page with our story, and maybe a blog later. We need it done quickly, ideally by March 3 because that's our anniversary sale. Our nephew will send the photos. Customers should be able to pay when they order. Oh, and the launch should be on March 10 at the latest.",
+    "state": "HUMAN_REVIEW",
+    "requirements": [
+      {
+        "id": "REQ-001",
+        "text": "The client is a small family bakery.",
+        "category": "other",
+        "status": "confirmed",
+        "source_type": "client_quote",
+        "quote": "We're a small family bakery",
+        "span": [4, 31],
+        "decision_area": "goal",
+        "open_detail": null,
+        "review_state": "pending",
+        "flags": [],
+        "linked_questions": [],
+        "history": [
+          {
+            "timestamp": "2026-12-12T09:34:56.927068Z",
+            "actor": "system",
+            "action": "created",
+            "source_type": "ai_suggestion",
+            "field": null,
+            "before": null,
+            "after": null,
+            "note": "Extracted; quote validated against the original text"
+          }
+        ]
+      },
+      {
+        "id": "REQ-002",
+        "text": "The website should have a modern look.",
+        "category": "constraint",
+        "status": "unclear",
+        "source_type": "client_quote",
+        "quote": "modern website",
+        "span": [48, 62],
+        "decision_area": "quality_needs",
+        "open_detail": "Specify design style guidelines or references. Vague wording: 'modern'. Subjective quality word with no measurable meaning.",
+        "review_state": "pending",
+        "flags": ["vague"],
+        "linked_questions": ["Q-004"],
+        "history": [
+          {
+            "timestamp": "2026-12-12T09:34:56.927185Z",
+            "actor": "system",
+            "action": "created",
+            "source_type": "ai_suggestion",
+            "field": null,
+            "before": null,
+            "after": null,
+            "note": "Extracted; quote validated against the original text"
+          }
+        ]
+      },
+      {
+        "id": "REQ-003",
+        "text": "Customers can see our cakes on the website.",
+        "category": "feature",
+        "status": "confirmed",
+        "source_type": "client_quote",
+        "quote": "see our cakes",
+        "span": [80, 93],
+        "decision_area": "functions_and_content",
+        "open_detail": null,
+        "review_state": "pending",
+        "flags": [],
+        "linked_questions": [],
+        "history": [
+          {
+            "timestamp": "2026-12-12T09:34:56.927219Z",
+            "actor": "system",
+            "action": "created",
+            "source_type": "ai_suggestion",
+            "field": null,
+            "before": null,
+            "after": null,
+            "note": "Extracted; quote validated against the original text"
+          }
+        ]
+      },
+      {
+        "id": "REQ-004",
+        "text": "Customers can place orders online.",
+        "category": "feature",
+        "status": "confirmed",
+        "source_type": "client_quote",
+        "quote": "place orders online",
+        "span": [98, 117],
+        "decision_area": "functions_and_content",
+        "open_detail": null,
+        "review_state": "pending",
+        "flags": [],
+        "linked_questions": [],
+        "history": [
+          {
+            "timestamp": "2026-12-12T09:34:56.927251Z",
+            "actor": "system",
+            "action": "created",
+            "source_type": "ai_suggestion",
+            "field": null,
+            "before": null,
+            "after": null,
+            "note": "Extracted; quote validated against the original text"
+          }
+        ]
+      },
+      {
+        "id": "REQ-005",
+        "text": "The website should have a menu page.",
+        "category": "deliverable",
+        "status": "confirmed",
+        "source_type": "client_quote",
+        "quote": "menu page",
+        "span": [136, 145],
+        "decision_area": "scope",
+        "open_detail": null,
+        "review_state": "pending",
+        "flags": [],
+        "linked_questions": [],
+        "history": [
+          {
+            "timestamp": "2026-12-12T09:34:56.927343Z",
+            "actor": "system",
+            "action": "created",
+            "source_type": "ai_suggestion",
+            "field": null,
+            "before": null,
+            "after": null,
+            "note": "Extracted; quote validated against the original text"
+          }
+        ]
+      },
+      {
+        "id": "REQ-006",
+        "text": "The website should have an about page with our story.",
+        "category": "deliverable",
+        "status": "confirmed",
+        "source_type": "client_quote",
+        "quote": "about page with our story",
+        "span": [153, 178],
+        "decision_area": "scope",
+        "open_detail": null,
+        "review_state": "pending",
+        "flags": [],
+        "linked_questions": [],
+        "history": [
+          {
+            "timestamp": "2026-12-12T09:34:56.927380Z",
+            "actor": "system",
+            "action": "created",
+            "source_type": "ai_suggestion",
+            "field": null,
+            "before": null,
+            "after": null,
+            "note": "Extracted; quote validated against the original text"
+          }
+        ]
+      },
+      {
+        "id": "REQ-007",
+        "text": "A blog might be added later.",
+        "category": "feature",
+        "status": "unclear",
+        "source_type": "client_quote",
+        "quote": "maybe a blog later",
+        "span": [184, 202],
+        "decision_area": "scope",
+        "open_detail": "Clarify if the blog is included in the initial scope or deferred. Vague wording: 'maybe'. Hedged or non-committal wording, so this is not a firm requirement.",
+        "review_state": "pending",
+        "flags": ["vague"],
+        "linked_questions": ["Q-003"],
+        "history": [
+          {
+            "timestamp": "2026-12-12T09:34:56.927412Z",
+            "actor": "system",
+            "action": "created",
+            "source_type": "ai_suggestion",
+            "field": null,
+            "before": null,
+            "after": null,
+            "note": "Extracted; quote validated against the original text"
+          }
+        ]
+      },
+      {
+        "id": "REQ-008",
+        "text": "The project should be done ideally by March 3.",
+        "category": "deadline",
+        "status": "unclear",
+        "source_type": "client_quote",
+        "quote": "ideally by March 3",
+        "span": [229, 247],
+        "decision_area": "timeline",
+        "open_detail": "Confirm if March 3 is a strict deadline or just a target. Vague wording: 'ideally'. Hedged or non-committal wording, so this is not a firm requirement. Conflicts with another date in the request.",
+        "review_state": "pending",
+        "flags": ["vague", "conflict"],
+        "linked_questions": ["Q-001"],
+        "history": [
+          {
+            "timestamp": "2026-12-12T09:34:56.927443Z",
+            "actor": "system",
+            "action": "created",
+            "source_type": "ai_suggestion",
+            "field": null,
+            "before": null,
+            "after": null,
+            "note": "Extracted; quote validated against the original text"
+          }
+        ]
+      },
+      {
+        "id": "REQ-009",
+        "text": "The nephew will send the photos.",
+        "category": "responsibility",
+        "status": "confirmed",
+        "source_type": "client_quote",
+        "quote": "Our nephew will send the photos.",
+        "span": [285, 317],
+        "decision_area": "inputs_and_dependencies",
+        "open_detail": null,
+        "review_state": "pending",
+        "flags": [],
+        "linked_questions": [],
+        "history": [
+          {
+            "timestamp": "2026-12-12T09:34:56.927480Z",
+            "actor": "system",
+            "action": "created",
+            "source_type": "ai_suggestion",
+            "field": null,
+            "before": null,
+            "after": null,
+            "note": "Extracted; quote validated against the original text"
+          }
+        ]
+      },
+      {
+        "id": "REQ-010",
+        "text": "Customers should be able to pay when they order.",
+        "category": "feature",
+        "status": "confirmed",
+        "source_type": "client_quote",
+        "quote": "Customers should be able to pay when they order.",
+        "span": [318, 366],
+        "decision_area": "functions_and_content",
+        "open_detail": null,
+        "review_state": "pending",
+        "flags": [],
+        "linked_questions": [],
+        "history": [
+          {
+            "timestamp": "2026-12-12T09:34:56.927522Z",
+            "actor": "system",
+            "action": "created",
+            "source_type": "ai_suggestion",
+            "field": null,
+            "before": null,
+            "after": null,
+            "note": "Extracted; quote validated against the original text"
+          }
+        ]
+      },
+      {
+        "id": "REQ-011",
+        "text": "The launch should be on March 10 at the latest.",
+        "category": "deadline",
+        "status": "unclear",
+        "source_type": "client_quote",
+        "quote": "the launch should be on March 10 at the latest.",
+        "span": [375, 422],
+        "decision_area": "timeline",
+        "open_detail": "Conflicts with another date in the request.",
+        "review_state": "pending",
+        "flags": ["conflict"],
+        "linked_questions": ["Q-001"],
+        "history": [
+          {
+            "timestamp": "2026-12-12T09:34:56.927565Z",
+            "actor": "system",
+            "action": "created",
+            "source_type": "ai_suggestion",
+            "field": null,
+            "before": null,
+            "after": null,
+            "note": "Extracted; quote validated against the original text"
+          }
+        ]
+      },
+      {
+        "id": "REQ-012",
+        "text": "The payment gateway or method used for online orders is not specified.",
+        "category": "feature",
+        "status": "missing",
+        "source_type": "ai_suggestion",
+        "quote": null,
+        "span": null,
+        "decision_area": "functions_and_content",
+        "open_detail": "Determine which payment processors or methods must be integrated.",
+        "review_state": "pending",
+        "flags": [],
+        "linked_questions": ["Q-010", "Q-002"],
+        "history": [
+          {
+            "timestamp": "2026-12-12T09:34:56.927571Z",
+            "actor": "system",
+            "action": "created",
+            "source_type": "ai_suggestion",
+            "field": null,
+            "before": null,
+            "after": null,
+            "note": "Missing decision suggested by the AI"
+          }
+        ]
+      },
+      {
+        "id": "REQ-013",
+        "text": "The exact deliverables are not listed.",
+        "category": "deliverable",
+        "status": "missing",
+        "source_type": "ai_suggestion",
+        "quote": null,
+        "span": null,
+        "decision_area": "deliverables",
+        "open_detail": "Deliverables: not addressed in the request.",
+        "review_state": "pending",
+        "flags": [],
+        "linked_questions": ["Q-005"],
+        "history": [
+          {
+            "timestamp": "2026-12-12T09:34:56.932925Z",
+            "actor": "system",
+            "action": "created",
+            "source_type": "ai_suggestion",
+            "field": null,
+            "before": null,
+            "after": null,
+            "note": "No record covers this decision area"
+          }
+        ]
+      },
+      {
+        "id": "REQ-014",
+        "text": "The intended users and decision-makers are not identified.",
+        "category": "other",
+        "status": "missing",
+        "source_type": "ai_suggestion",
+        "quote": null,
+        "span": null,
+        "decision_area": "users_and_stakeholders",
+        "open_detail": "Users & stakeholders: not addressed in the request.",
+        "review_state": "pending",
+        "flags": [],
+        "linked_questions": ["Q-006"],
+        "history": [
+          {
+            "timestamp": "2026-12-12T09:34:56.932939Z",
+            "actor": "system",
+            "action": "created",
+            "source_type": "ai_suggestion",
+            "field": null,
+            "before": null,
+            "after": null,
+            "note": "No record covers this decision area"
+          }
+        ]
+      },
+      {
+        "id": "REQ-015",
+        "text": "The budget and resources are not stated.",
+        "category": "other",
+        "status": "missing",
+        "source_type": "ai_suggestion",
+        "quote": null,
+        "span": null,
+        "decision_area": "budget_and_resources",
+        "open_detail": "Budget & resources: not addressed in the request.",
+        "review_state": "pending",
+        "flags": [],
+        "linked_questions": ["Q-007"],
+        "history": [
+          {
+            "timestamp": "2026-12-12T09:34:56.933120Z",
+            "actor": "system",
+            "action": "created",
+            "source_type": "ai_suggestion",
+            "field": null,
+            "before": null,
+            "after": null,
+            "note": "No record covers this decision area"
+          }
+        ]
+      },
+      {
+        "id": "REQ-016",
+        "text": "Responsibilities between the client and the builder are not defined.",
+        "category": "responsibility",
+        "status": "missing",
+        "source_type": "ai_suggestion",
+        "quote": null,
+        "span": null,
+        "decision_area": "responsibilities",
+        "open_detail": "Responsibilities: not addressed in the request.",
+        "review_state": "pending",
+        "flags": [],
+        "linked_questions": ["Q-006"],
+        "history": [
+          {
+            "timestamp": "2026-12-12T09:34:56.933127Z",
+            "actor": "system",
+            "action": "created",
+            "source_type": "ai_suggestion",
+            "field": null,
+            "before": null,
+            "after": null,
+            "note": "No record covers this decision area"
+          }
+        ]
+      },
+      {
+        "id": "REQ-017",
+        "text": "The review, revision and approval process is not defined.",
+        "category": "other",
+        "status": "missing",
+        "source_type": "ai_suggestion",
+        "quote": null,
+        "span": null,
+        "decision_area": "process_revisions_and_approvals",
+        "open_detail": "Process (revisions & approvals): not addressed in the request.",
+        "review_state": "pending",
+        "flags": [],
+        "linked_questions": ["Q-008"],
+        "history": [
+          {
+            "timestamp": "2026-12-12T09:34:56.933132Z",
+            "actor": "system",
+            "action": "created",
+            "source_type": "ai_suggestion",
+            "field": null,
+            "before": null,
+            "after": null,
+            "note": "No record covers this decision area"
+          }
+        ]
+      },
+      {
+        "id": "REQ-018",
+        "text": "There is no definition of done or acceptance criteria.",
+        "category": "other",
+        "status": "missing",
+        "source_type": "ai_suggestion",
+        "quote": null,
+        "span": null,
+        "decision_area": "definition_of_done",
+        "open_detail": "Definition of done: not addressed in the request.",
+        "review_state": "pending",
+        "flags": [],
+        "linked_questions": ["Q-009"],
+        "history": [
+          {
+            "timestamp": "2026-12-12T09:34:56.933138Z",
+            "actor": "system",
+            "action": "created",
+            "source_type": "ai_suggestion",
+            "field": null,
+            "before": null,
+            "after": null,
+            "note": "No record covers this decision area"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "impact": 4,
+        "risk": 4,
+        "effort": 1,
+        "id": "Q-010",
+        "text": "How should customers pay for their orders?",
+        "type": "multiple_choice",
+        "options": ["Online", "In person"],
+        "linked_requirements": ["REQ-012"],
+        "decision_area": "functions_and_content",
+        "decision_key": "payment_model",
+        "explanation": "Online payment needs a payment provider, fees and a refund policy. Paying in person is simpler to start with.",
+        "suggested_answer": "In person",
+        "suggestion_basis": null,
+        "option_notes": {
+          "Online": "Paid at checkout; needs a payment provider, fees and a refund policy.",
+          "In person": "Simplest to start: no fees or provider, but no payment until pickup."
+        },
+        "source_type": "ai_suggestion",
+        "parent_question_id": null,
+        "follow_up_round": 0,
+        "proposes": null,
+        "dependents_count": 5,
+        "priority": 80.0,
+        "state": "open",
+        "hidden_reason": null,
+        "answer": null,
+        "history": []
+      },
+      {
+        "impact": 5,
+        "risk": 5,
+        "effort": 2,
+        "id": "Q-001",
+        "text": "What is the final target date for launching the website?",
+        "type": "multiple_choice",
+        "options": ["March 3", "March 10", "Other date"],
+        "linked_requirements": ["REQ-008", "REQ-011"],
+        "decision_area": "timeline",
+        "decision_key": "launch_date",
+        "explanation": "The request gives two different dates. One clear launch date lets the work be planned backwards from it.",
+        "suggested_answer": null,
+        "suggestion_basis": null,
+        "option_notes": {},
+        "source_type": "ai_suggestion",
+        "parent_question_id": null,
+        "follow_up_round": 0,
+        "proposes": null,
+        "dependents_count": 2,
+        "priority": 25.0,
+        "state": "open",
+        "hidden_reason": null,
+        "answer": null,
+        "history": []
+      },
+      {
+        "impact": 4,
+        "risk": 3,
+        "effort": 1,
+        "id": "Q-005",
+        "text": "What are the specific deliverables you expect at the end of this project?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": ["REQ-013"],
+        "decision_area": "deliverables",
+        "decision_key": null,
+        "explanation": "This lists exactly what you receive at the end, so nothing is forgotten.",
+        "suggested_answer": "A working website with the pages above, plus logins and short instructions",
+        "suggestion_basis": null,
+        "option_notes": {},
+        "source_type": "ai_suggestion",
+        "parent_question_id": null,
+        "follow_up_round": 0,
+        "proposes": null,
+        "dependents_count": 0,
+        "priority": 12.0,
+        "state": "open",
+        "hidden_reason": null,
+        "answer": null,
+        "history": []
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 1,
+        "id": "Q-003",
+        "text": "Should the blog section be included in the initial launch or added in a later phase?",
+        "type": "multiple_choice",
+        "options": ["Include in initial launch", "Add in a later phase", "Do not include"],
+        "linked_requirements": ["REQ-007"],
+        "decision_area": "scope",
+        "decision_key": null,
+        "explanation": "A blog needs regular new posts. Adding it later keeps the first version smaller and on time.",
+        "suggested_answer": null,
+        "suggestion_basis": null,
+        "option_notes": {},
+        "source_type": "ai_suggestion",
+        "parent_question_id": null,
+        "follow_up_round": 0,
+        "proposes": null,
+        "dependents_count": 0,
+        "priority": 9.0,
+        "state": "open",
+        "hidden_reason": null,
+        "answer": null,
+        "history": []
+      },
+      {
+        "impact": 4,
+        "risk": 4,
+        "effort": 2,
+        "id": "Q-002",
+        "text": "Which payment methods would you like to offer to your customers when they place orders online?",
+        "type": "multiple_choice",
+        "options": ["Credit card", "PayPal", "Apple Pay / Google Pay"],
+        "linked_requirements": ["REQ-012"],
+        "decision_area": "functions_and_content",
+        "decision_key": "gateway_selection",
+        "explanation": "Card payments are what most customers expect. Each extra payment method adds setup work and fees.",
+        "suggested_answer": null,
+        "suggestion_basis": null,
+        "option_notes": {},
+        "source_type": "ai_suggestion",
+        "parent_question_id": null,
+        "follow_up_round": 0,
+        "proposes": null,
+        "dependents_count": 0,
+        "priority": 8.0,
+        "state": "open",
+        "hidden_reason": null,
+        "answer": null,
+        "history": []
+      },
+      {
+        "impact": 4,
+        "risk": 4,
+        "effort": 2,
+        "id": "Q-007",
+        "text": "What is your total budget range for this website project?",
+        "type": "multiple_choice",
+        "options": ["Under $1,000", "$1,000 - $3,000", "$3,000 - $5,000", "Above $5,000"],
+        "linked_requirements": ["REQ-015"],
+        "decision_area": "budget_and_resources",
+        "decision_key": "budget",
+        "explanation": "The budget decides how much can be built in the first version. A range is enough.",
+        "suggested_answer": null,
+        "suggestion_basis": null,
+        "option_notes": {},
+        "source_type": "ai_suggestion",
+        "parent_question_id": null,
+        "follow_up_round": 0,
+        "proposes": null,
+        "dependents_count": 0,
+        "priority": 8.0,
+        "state": "open",
+        "hidden_reason": null,
+        "answer": null,
+        "history": []
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "id": "Q-004",
+        "text": "Do you have any specific design styles, color preferences, or example websites in mind for the modern look?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": ["REQ-002"],
+        "decision_area": "quality_needs",
+        "decision_key": null,
+        "explanation": "\"Modern\" means different things to different people. Describing the look, or naming sites you like, makes it clear.",
+        "suggested_answer": "A clean, simple look using our logo colours",
+        "suggestion_basis": null,
+        "option_notes": {},
+        "source_type": "ai_suggestion",
+        "parent_question_id": null,
+        "follow_up_round": 0,
+        "proposes": null,
+        "dependents_count": 0,
+        "priority": 4.5,
+        "state": "open",
+        "hidden_reason": null,
+        "answer": null,
+        "history": []
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "id": "Q-008",
+        "text": "How many rounds of revisions would you like to include during the design and build process?",
+        "type": "multiple_choice",
+        "options": ["1 round", "2 rounds", "3 rounds"],
+        "linked_requirements": ["REQ-017"],
+        "decision_area": "process_revisions_and_approvals",
+        "decision_key": "revision_rounds",
+        "explanation": "Agreeing the number of change rounds up front avoids extra costs and delays.",
+        "suggested_answer": null,
+        "suggestion_basis": null,
+        "option_notes": {
+          "1 round": "Quickest; feedback must be complete in one go.",
+          "2 rounds": "A common balance of time and changes.",
+          "3 rounds": "More chances to adjust, but a longer project."
+        },
+        "source_type": "ai_suggestion",
+        "parent_question_id": null,
+        "follow_up_round": 0,
+        "proposes": null,
+        "dependents_count": 0,
+        "priority": 4.5,
+        "state": "open",
+        "hidden_reason": null,
+        "answer": null,
+        "history": []
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "id": "Q-009",
+        "text": "What criteria must be met for you to consider the website fully finished and ready?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": ["REQ-018"],
+        "decision_area": "definition_of_done",
+        "decision_key": null,
+        "explanation": "A clear finish line makes sign-off and final payment simple.",
+        "suggested_answer": "All pages work on phone and computer, and I have approved them",
+        "suggestion_basis": null,
+        "option_notes": {},
+        "source_type": "ai_suggestion",
+        "parent_question_id": null,
+        "follow_up_round": 0,
+        "proposes": null,
+        "dependents_count": 0,
+        "priority": 4.5,
+        "state": "open",
+        "hidden_reason": null,
+        "answer": null,
+        "history": []
+      },
+      {
+        "impact": 2,
+        "risk": 2,
+        "effort": 1,
+        "id": "Q-006",
+        "text": "Who are the main decision-makers on your team for reviewing and approving progress?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": ["REQ-014", "REQ-016"],
+        "decision_area": "users_and_stakeholders",
+        "decision_key": null,
+        "explanation": "Knowing who gives feedback and final approval avoids mixed messages and delays.",
+        "suggested_answer": "Just me, the owner",
+        "suggestion_basis": null,
+        "option_notes": {},
+        "source_type": "ai_suggestion",
+        "parent_question_id": null,
+        "follow_up_round": 0,
+        "proposes": null,
+        "dependents_count": 0,
+        "priority": 4.0,
+        "state": "open",
+        "hidden_reason": null,
+        "answer": null,
+        "history": []
+      }
+    ],
+    "decisions": [],
+    "interpretations": [],
+    "scenarios": [],
+    "conflicts": [
+      {
+        "id": "CNF-001",
+        "item_ids": ["REQ-008", "REQ-011"],
+        "description": "The request gives different dates for the deadline.",
+        "resolved": false,
+        "resolution_decision_id": null
+      }
+    ],
+    "lock": {
+      "must_implement": [],
+      "must_not_implement": [],
+      "must_not_decide_without_approval": [
+        {
+          "item_id": "REQ-001",
+          "text": "The client is a small family bakery.",
+          "category": "must_not_decide_without_approval",
+          "reason": "Stated in the request, not signed off yet."
+        },
+        {
+          "item_id": "REQ-002",
+          "text": "The website should have a modern look.",
+          "category": "must_not_decide_without_approval",
+          "reason": "Unclear: Specify design style guidelines or references. Vague wording: 'modern'. Subjective quality word with no measurable meaning."
+        },
+        {
+          "item_id": "REQ-003",
+          "text": "Customers can see our cakes on the website.",
+          "category": "must_not_decide_without_approval",
+          "reason": "Stated in the request, not signed off yet."
+        },
+        {
+          "item_id": "REQ-004",
+          "text": "Customers can place orders online.",
+          "category": "must_not_decide_without_approval",
+          "reason": "Stated in the request, not signed off yet."
+        },
+        {
+          "item_id": "REQ-005",
+          "text": "The website should have a menu page.",
+          "category": "must_not_decide_without_approval",
+          "reason": "Stated in the request, not signed off yet."
+        },
+        {
+          "item_id": "REQ-006",
+          "text": "The website should have an about page with our story.",
+          "category": "must_not_decide_without_approval",
+          "reason": "Stated in the request, not signed off yet."
+        },
+        {
+          "item_id": "REQ-007",
+          "text": "A blog might be added later.",
+          "category": "must_not_decide_without_approval",
+          "reason": "Unclear: Clarify if the blog is included in the initial scope or deferred. Vague wording: 'maybe'. Hedged or non-committal wording, so this is not a firm requirement."
+        },
+        {
+          "item_id": "REQ-008",
+          "text": "The project should be done ideally by March 3.",
+          "category": "must_not_decide_without_approval",
+          "reason": "Conflict: the request and an answer (or two parts of the request) disagree."
+        },
+        {
+          "item_id": "REQ-009",
+          "text": "The nephew will send the photos.",
+          "category": "must_not_decide_without_approval",
+          "reason": "Stated in the request, not signed off yet."
+        },
+        {
+          "item_id": "REQ-010",
+          "text": "Customers should be able to pay when they order.",
+          "category": "must_not_decide_without_approval",
+          "reason": "Stated in the request, not signed off yet."
+        },
+        {
+          "item_id": "REQ-011",
+          "text": "The launch should be on March 10 at the latest.",
+          "category": "must_not_decide_without_approval",
+          "reason": "Conflict: the request and an answer (or two parts of the request) disagree."
+        },
+        {
+          "item_id": "REQ-012",
+          "text": "The payment gateway or method used for online orders is not specified.",
+          "category": "must_not_decide_without_approval",
+          "reason": "Missing: the request does not settle this."
+        },
+        {
+          "item_id": "REQ-013",
+          "text": "The exact deliverables are not listed.",
+          "category": "must_not_decide_without_approval",
+          "reason": "Missing: the request does not settle this."
+        },
+        {
+          "item_id": "REQ-014",
+          "text": "The intended users and decision-makers are not identified.",
+          "category": "must_not_decide_without_approval",
+          "reason": "Missing: the request does not settle this."
+        },
+        {
+          "item_id": "REQ-015",
+          "text": "The budget and resources are not stated.",
+          "category": "must_not_decide_without_approval",
+          "reason": "Missing: the request does not settle this."
+        },
+        {
+          "item_id": "REQ-016",
+          "text": "Responsibilities between the client and the builder are not defined.",
+          "category": "must_not_decide_without_approval",
+          "reason": "Missing: the request does not settle this."
+        },
+        {
+          "item_id": "REQ-017",
+          "text": "The review, revision and approval process is not defined.",
+          "category": "must_not_decide_without_approval",
+          "reason": "Missing: the request does not settle this."
+        },
+        {
+          "item_id": "REQ-018",
+          "text": "There is no definition of done or acceptance criteria.",
+          "category": "must_not_decide_without_approval",
+          "reason": "Missing: the request does not settle this."
+        }
+      ]
+    },
+    "created_at": "2026-12-12T09:34:56.916478Z",
+    "prompt_versions": {
+      "system": "system_v1",
+      "extract": "extract_v1",
+      "questions": "questions_v5"
+    },
+    "model_used": "fixture/saved-responses",
+    "used_saved_responses": true,
+    "notices": []
+  },
+  "queue": [
+    {
+      "impact": 4,
+      "risk": 4,
+      "effort": 1,
+      "id": "Q-010",
+      "text": "How should customers pay for their orders?",
+      "type": "multiple_choice",
+      "options": ["Online", "In person"],
+      "linked_requirements": ["REQ-012"],
+      "decision_area": "functions_and_content",
+      "decision_key": "payment_model",
+      "explanation": "Online payment needs a payment provider, fees and a refund policy. Paying in person is simpler to start with.",
+      "suggested_answer": "In person",
+      "suggestion_basis": null,
+      "option_notes": {
+        "Online": "Paid at checkout; needs a payment provider, fees and a refund policy.",
+        "In person": "Simplest to start: no fees or provider, but no payment until pickup."
+      },
+      "source_type": "ai_suggestion",
+      "parent_question_id": null,
+      "follow_up_round": 0,
+      "proposes": null,
+      "dependents_count": 5,
+      "priority": 80.0,
+      "state": "open",
+      "hidden_reason": null,
+      "answer": null,
+      "history": []
+    },
+    {
+      "impact": 5,
+      "risk": 5,
+      "effort": 2,
+      "id": "Q-001",
+      "text": "What is the final target date for launching the website?",
+      "type": "multiple_choice",
+      "options": ["March 3", "March 10", "Other date"],
+      "linked_requirements": ["REQ-008", "REQ-011"],
+      "decision_area": "timeline",
+      "decision_key": "launch_date",
+      "explanation": "The request gives two different dates. One clear launch date lets the work be planned backwards from it.",
+      "suggested_answer": null,
+      "suggestion_basis": null,
+      "option_notes": {},
+      "source_type": "ai_suggestion",
+      "parent_question_id": null,
+      "follow_up_round": 0,
+      "proposes": null,
+      "dependents_count": 2,
+      "priority": 25.0,
+      "state": "open",
+      "hidden_reason": null,
+      "answer": null,
+      "history": []
+    },
+    {
+      "impact": 4,
+      "risk": 3,
+      "effort": 1,
+      "id": "Q-005",
+      "text": "What are the specific deliverables you expect at the end of this project?",
+      "type": "text",
+      "options": [],
+      "linked_requirements": ["REQ-013"],
+      "decision_area": "deliverables",
+      "decision_key": null,
+      "explanation": "This lists exactly what you receive at the end, so nothing is forgotten.",
+      "suggested_answer": "A working website with the pages above, plus logins and short instructions",
+      "suggestion_basis": null,
+      "option_notes": {},
+      "source_type": "ai_suggestion",
+      "parent_question_id": null,
+      "follow_up_round": 0,
+      "proposes": null,
+      "dependents_count": 0,
+      "priority": 12.0,
+      "state": "open",
+      "hidden_reason": null,
+      "answer": null,
+      "history": []
+    },
+    {
+      "impact": 3,
+      "risk": 3,
+      "effort": 1,
+      "id": "Q-003",
+      "text": "Should the blog section be included in the initial launch or added in a later phase?",
+      "type": "multiple_choice",
+      "options": ["Include in initial launch", "Add in a later phase", "Do not include"],
+      "linked_requirements": ["REQ-007"],
+      "decision_area": "scope",
+      "decision_key": null,
+      "explanation": "A blog needs regular new posts. Adding it later keeps the first version smaller and on time.",
+      "suggested_answer": null,
+      "suggestion_basis": null,
+      "option_notes": {},
+      "source_type": "ai_suggestion",
+      "parent_question_id": null,
+      "follow_up_round": 0,
+      "proposes": null,
+      "dependents_count": 0,
+      "priority": 9.0,
+      "state": "open",
+      "hidden_reason": null,
+      "answer": null,
+      "history": []
+    },
+    {
+      "impact": 4,
+      "risk": 4,
+      "effort": 2,
+      "id": "Q-002",
+      "text": "Which payment methods would you like to offer to your customers when they place orders online?",
+      "type": "multiple_choice",
+      "options": ["Credit card", "PayPal", "Apple Pay / Google Pay"],
+      "linked_requirements": ["REQ-012"],
+      "decision_area": "functions_and_content",
+      "decision_key": "gateway_selection",
+      "explanation": "Card payments are what most customers expect. Each extra payment method adds setup work and fees.",
+      "suggested_answer": null,
+      "suggestion_basis": null,
+      "option_notes": {},
+      "source_type": "ai_suggestion",
+      "parent_question_id": null,
+      "follow_up_round": 0,
+      "proposes": null,
+      "dependents_count": 0,
+      "priority": 8.0,
+      "state": "open",
+      "hidden_reason": null,
+      "answer": null,
+      "history": []
+    }
+  ],
+  "blockers": [
+    "Stated in the request, not signed off yet: REQ-001, REQ-003, REQ-004, REQ-005, REQ-006, REQ-009, REQ-010",
+    "Unresolved conflicts: CNF-001",
+    "High-priority questions unanswered: Q-010"
+  ]
+}

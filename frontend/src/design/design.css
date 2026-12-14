@@ -1,0 +1,656 @@
+/* Effects from the approved design (frontend design export, 11 Dec 2026). Class names keep the
+   design's names with a "br-" prefix. Every effect turns off under prefers-reduced-motion. */
+
+/* ---- shared hover and entrance effects ---- */
+.br-lift {
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.7s;
+}
+.br-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -18px rgba(29, 53, 87, 0.3);
+  border-color: #a8dadc;
+}
+.br-btn {
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s,
+    background-color 0.45s,
+    border-color 0.45s;
+}
+.br-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -10px rgba(214, 40, 57, 0.55);
+}
+.br-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.br-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.br-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.br-sheen:hover::after {
+  transform: translateX(130%);
+}
+.br-row {
+  transition:
+    background-color 0.6s,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.6s;
+}
+.br-row:hover {
+  background: #e3f2f3;
+  transform: translateX(3px);
+}
+.br-in {
+  animation: br-in 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+@keyframes br-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.br-rise {
+  animation: br-in 0.9s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+.br-nav a,
+.br-nav button {
+  position: relative;
+}
+.br-nav a::after,
+.br-nav button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: #e63946;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.br-nav a:hover::after,
+.br-nav button:hover::after {
+  transform: scaleX(1);
+}
+
+/* Headings rise as they scroll into view (browsers with scroll-driven animations only). */
+@supports (animation-timeline: view()) {
+  .br-reveal {
+    animation: br-rv linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+@keyframes br-rv {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- mountains: rise on load, then drift sideways at different speeds ---- */
+.br-mtn {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  animation: br-mrise 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes br-mrise {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes br-mdrift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.br-drift0 {
+  animation: br-mdrift 130s linear infinite;
+}
+.br-drift1 {
+  animation: br-mdrift 90s linear infinite;
+}
+.br-drift2 {
+  animation: br-mdrift 60s linear infinite;
+}
+.br-drift3 {
+  animation: br-mdrift 38s linear infinite;
+}
+.br-dz0 {
+  animation: br-mdrift 220s linear infinite;
+}
+.br-dz1 {
+  animation: br-mdrift 200s linear infinite;
+}
+.br-dz2 {
+  animation: br-mdrift 180s linear infinite;
+}
+.br-dz3 {
+  animation: br-mdrift 165s linear infinite;
+}
+.br-dz4 {
+  animation: br-mdrift 150s linear infinite;
+}
+.br-dz5 {
+  animation: br-mdrift 140s linear infinite;
+}
+.br-wz0 {
+  animation: br-mdrift 200s linear infinite;
+}
+.br-wz1 {
+  animation: br-mdrift 160s linear infinite;
+}
+.br-wz2 {
+  animation: br-mdrift 120s linear infinite;
+}
+.br-wz3 {
+  animation: br-mdrift 90s linear infinite;
+}
+.br-peaks {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+/* ---- ocean waves: roll sideways and swell ---- */
+.br-sea {
+  position: relative;
+  overflow: hidden;
+  line-height: 0;
+}
+.br-sea svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: block;
+}
+.br-roll {
+  animation: br-roll 16s linear infinite;
+}
+.br-r2s {
+  animation-duration: 11s;
+  animation-direction: reverse;
+}
+.br-r3s {
+  animation-duration: 8s;
+}
+@keyframes br-roll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.br-swell {
+  animation: br-swell 3.6s ease-in-out infinite alternate;
+}
+.br-s1 {
+  animation-duration: 2.9s;
+  animation-delay: -1s;
+}
+.br-s2 {
+  animation-duration: 2.3s;
+  animation-delay: -0.5s;
+}
+@keyframes br-swell {
+  from {
+    transform: translateY(-7px);
+  }
+  to {
+    transform: translateY(7px);
+  }
+}
+
+/* ---- landing: floating squares ---- */
+.br-fl {
+  position: absolute;
+  border-radius: 3px;
+  animation: br-fl var(--d) ease-in-out infinite alternate;
+}
+@keyframes br-fl {
+  from {
+    transform: translateY(0) rotate(var(--r));
+  }
+  to {
+    transform: translateY(-24px) rotate(calc(var(--r) + 7deg));
+  }
+}
+
+/* ---- landing: headline letters fly in and assemble, pulse, a red line draws, the paste box
+   unfolds from it ---- */
+.br-fa,
+.br-fb,
+.br-fc {
+  display: inline-block;
+  position: relative;
+  animation-duration: 1.5s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+.br-fa {
+  animation-name: br-fa;
+}
+.br-fb {
+  animation-name: br-fb;
+}
+.br-fc {
+  animation-name: br-fc;
+}
+@keyframes br-fa {
+  from {
+    opacity: 0;
+    transform: rotate(-200deg) scale(0.3);
+  }
+  to {
+    top: 0;
+    left: 0;
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes br-fb {
+  from {
+    opacity: 0;
+    transform: rotate(160deg) scale(0.4);
+  }
+  to {
+    top: 0;
+    left: 0;
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes br-fc {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+  to {
+    top: 0;
+    left: 0;
+    opacity: 1;
+    transform: none;
+  }
+}
+.br-gulp {
+  animation: br-gulp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 3.9s both;
+}
+@keyframes br-gulp {
+  0% {
+    transform: scale(1);
+    text-shadow: none;
+  }
+  40% {
+    transform: scale(1.06);
+    text-shadow: 0 0 28px rgba(230, 57, 70, 0.75);
+  }
+  100% {
+    transform: scale(1);
+    text-shadow: 0 0 0 rgba(230, 57, 70, 0);
+  }
+}
+.br-seam {
+  animation: br-seam 0.9s cubic-bezier(0.22, 1, 0.36, 1) 4.6s both;
+}
+@keyframes br-seam {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.br-unfold {
+  transform-origin: 50% 0;
+  animation: br-unfold 1.5s cubic-bezier(0.34, 1.4, 0.5, 1) 5.1s both;
+}
+.br-unfold > * {
+  animation: br-fin 0.8s ease 6.2s both;
+}
+@keyframes br-unfold {
+  0% {
+    opacity: 0;
+    transform: translateY(-150px) scale(0.45, 0.02);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(-60px) scale(0.92, 0.06);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes br-fin {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Second visit in the same tab (e.g. after "start over"): no 6-second intro, just a quick fade. */
+.br-intro-seen .br-fa,
+.br-intro-seen .br-fb,
+.br-intro-seen .br-fc {
+  animation: none;
+  top: 0 !important;
+  left: 0 !important;
+}
+.br-intro-seen .br-gulp,
+.br-intro-seen .br-seam,
+.br-intro-seen .br-unfold > * {
+  animation: none;
+}
+.br-intro-seen .br-unfold {
+  animation: br-in 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+/* ---- landing: tiles floating on the waves ----
+   A tile first surfaces from the water (once, when its section scrolls into view), then rides
+   the swell: it rises and falls and rocks around its waterline, like a raft. The pivot is the
+   bottom edge, which sits in the front wave, so the water hides where it dips in. */
+.br-surface {
+  animation: br-surface 1.6s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+}
+@keyframes br-surface {
+  0% {
+    opacity: 0;
+    transform: translateY(110px) rotate(4deg);
+  }
+  45% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(-14px) rotate(-1.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.br-float {
+  transform-origin: 50% 100%;
+  animation: br-float 5.4s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes br-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.3deg);
+  }
+  22% {
+    transform: translateY(-9px) rotate(0.2deg);
+  }
+  48% {
+    transform: translateY(-3px) rotate(1.4deg);
+  }
+  74% {
+    transform: translateY(-12px) rotate(-0.3deg);
+  }
+}
+.br-tile {
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.7s;
+}
+.br-tile:hover {
+  transform: translateY(-10px);
+}
+/* The swipeable row of tiles on phones: no scrollbar, the half-visible next tile says "swipe". */
+.br-raft {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.br-raft::-webkit-scrollbar {
+  display: none;
+}
+
+/* Sections below the fold wait until they scroll into view. */
+.br-gate .br-surface,
+.br-gate .br-fa,
+.br-gate .br-fb,
+.br-gate .br-fc {
+  animation-play-state: paused;
+}
+.br-gate.br-go .br-surface,
+.br-gate.br-go .br-fa,
+.br-gate.br-go .br-fb,
+.br-gate.br-go .br-fc {
+  animation-play-state: running;
+}
+
+/* ---- analysing: the tile assembles from flying pieces ---- */
+.br-asm {
+  animation: br-asm 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+@keyframes br-asm {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.br-pc {
+  animation-duration: 0.95s;
+  animation-timing-function: cubic-bezier(0.34, 1.35, 0.5, 1);
+  animation-fill-mode: both;
+}
+.br-pt {
+  animation-name: br-pt;
+}
+.br-pl {
+  animation-name: br-pl;
+}
+.br-pr {
+  animation-name: br-pr;
+}
+.br-pb {
+  animation-name: br-pb;
+}
+@keyframes br-pt {
+  from {
+    opacity: 0;
+    transform: translateY(-160px) rotate(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes br-pb {
+  from {
+    opacity: 0;
+    transform: translateY(180px) rotate(5deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes br-pl {
+  from {
+    opacity: 0;
+    transform: translateX(-420px) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes br-pr {
+  from {
+    opacity: 0;
+    transform: translateX(420px) rotate(8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.br-spin {
+  animation: br-spin 0.9s linear infinite;
+}
+@keyframes br-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.br-tick {
+  animation: br-tick 0.45s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+@keyframes br-tick {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.br-sk {
+  background: linear-gradient(90deg, #e2f0ee 25%, #f1faee 50%, #e2f0ee 75%);
+  background-size: 200% 100%;
+  animation: br-sh 1.4s ease-in-out infinite;
+  border-radius: 8px;
+}
+@keyframes br-sh {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.br-track {
+  position: relative;
+  height: 8px;
+  background: #d3e8e9;
+  border-radius: 999px;
+}
+.br-bar {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: #e63946;
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.br-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  background-size: 60px 100%;
+  background-repeat: no-repeat;
+  animation: br-run 1.6s linear infinite;
+}
+@keyframes br-run {
+  from {
+    background-position: -60px 0;
+  }
+  to {
+    background-position: calc(100% + 60px) 0;
+  }
+}
+.br-tip {
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff 0 30%,
+    rgba(255, 255, 255, 0.6) 45%,
+    rgba(230, 57, 70, 0) 72%
+  );
+  box-shadow:
+    0 0 14px 5px rgba(230, 57, 70, 0.55),
+    0 0 4px 1px #fff;
+  animation: br-glow 1.1s ease-in-out infinite alternate;
+}
+@keyframes br-glow {
+  from {
+    transform: scale(0.8);
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+}
+
+/* ---- highlights in the original request ---- */
+.br-hl {
+  transition:
+    background-color 0.6s,
+    box-shadow 0.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="br-"],
+  [class*="br-"]::before,
+  [class*="br-"]::after,
+  .br-unfold > * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .br-fa,
+  .br-fb,
+  .br-fc {
+    top: 0 !important;
+    left: 0 !important;
+  }
+}
