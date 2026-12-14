@@ -1,0 +1,245 @@
+{
+  "task": "questions",
+  "input_sha256": "fb0fc9d02ed98f0e5e2771135ccde807d3e4b816a97f6dc0f3fc57852d9193f2",
+  "label": "Saved demo response: live groq/openai/gpt-oss-120b output for tech_fest.txt, recorded 2026-12-12 (questions)",
+  "response": {
+    "questions": [
+      {
+        "text": "What is the main purpose of the platform?",
+        "type": "text",
+        "options": [],
+        "option_notes": [],
+        "explanation": "Knowing the goal helps decide what features are needed and keeps the project focused.",
+        "suggested_answer": null,
+        "suggestion_quote": null,
+        "linked_requirements": [
+          "REQ-015"
+        ],
+        "decision_area": "goal",
+        "decision_key": null,
+        "impact": 5,
+        "risk": 4,
+        "effort": 2
+      },
+      {
+        "text": "Will any events require payment?",
+        "type": "multiple_choice",
+        "options": [
+          "Some events will be paid",
+          "All events will be free"
+        ],
+        "option_notes": [
+          {
+            "option": "Some events will be paid",
+            "note": "Needs payment handling, adds some cost"
+          },
+          {
+            "option": "All events will be free",
+            "note": "No payment setup required"
+          }
+        ],
+        "explanation": "This decides if a payment system is needed, affecting cost and complexity.",
+        "suggested_answer": "Some events will be paid",
+        "suggestion_quote": "Some events might be paid, while others will be free.",
+        "linked_requirements": [
+          "REQ-002"
+        ],
+        "decision_area": "functions_and_content",
+        "decision_key": null,
+        "impact": 4,
+        "risk": 3,
+        "effort": 1
+      },
+      {
+        "text": "How should participants be verified on the day of the event?",
+        "type": "multiple_choice",
+        "options": [
+          "Check a printed ticket",
+          "Check a digital QR code",
+          "Ask for ID at check‑in"
+        ],
+        "option_notes": [
+          {
+            "option": "Check a printed ticket",
+            "note": "Simple but requires physical tickets"
+          },
+          {
+            "option": "Check a digital QR code",
+            "note": "Fast, needs phone scanning"
+          },
+          {
+            "option": "Ask for ID at check‑in",
+            "note": "More work, ensures identity"
+          }
+        ],
+        "explanation": "Verification method affects what tools you need on the event day.",
+        "suggested_answer": "Check a digital QR code",
+        "suggestion_quote": "some way to verify participants on the day of the event",
+        "linked_requirements": [
+          "REQ-010"
+        ],
+        "decision_area": "functions_and_content",
+        "decision_key": null,
+        "impact": 4,
+        "risk": 4,
+        "effort": 2
+      },
+      {
+        "text": "What does a “modern” look like for you?",
+        "type": "text",
+        "options": [],
+        "option_notes": [],
+        "explanation": "Describing the look helps the designer choose styles that match your taste.",
+        "suggested_answer": null,
+        "suggestion_quote": null,
+        "linked_requirements": [
+          "REQ-011"
+        ],
+        "decision_area": "quality_needs",
+        "decision_key": null,
+        "impact": 3,
+        "risk": 2,
+        "effort": 2
+      },
+      {
+        "text": "When should the website be launched?",
+        "type": "date",
+        "options": [],
+        "option_notes": [],
+        "explanation": "A launch date sets the schedule for all work and testing.",
+        "suggested_answer": null,
+        "suggestion_quote": null,
+        "linked_requirements": [
+          "REQ-012",
+          "REQ-014"
+        ],
+        "decision_area": "timeline",
+        "decision_key": "launch_date",
+        "impact": 5,
+        "risk": 5,
+        "effort": 3
+      },
+      {
+        "text": "What is the project budget?",
+        "type": "number",
+        "options": [],
+        "option_notes": [],
+        "explanation": "Knowing the budget guides which features and technologies are realistic.",
+        "suggested_answer": null,
+        "suggestion_quote": null,
+        "linked_requirements": [
+          "REQ-013"
+        ],
+        "decision_area": "budget_and_resources",
+        "decision_key": "budget",
+        "impact": 5,
+        "risk": 5,
+        "effort": 3
+      },
+      {
+        "text": "Who will provide the text and images for the site?",
+        "type": "multiple_choice",
+        "options": [
+          "The client provides all content",
+          "The builder creates content"
+        ],
+        "option_notes": [
+          {
+            "option": "The client provides all content",
+            "note": "No extra content creation cost"
+          },
+          {
+            "option": "The builder creates content",
+            "note": "Adds design work and time"
+          }
+        ],
+        "explanation": "Content source determines who does the work and any extra costs.",
+        "suggested_answer": "The client provides all content",
+        "suggestion_quote": null,
+        "linked_requirements": [
+          "REQ-018"
+        ],
+        "decision_area": "inputs_and_dependencies",
+        "decision_key": "content_provider",
+        "impact": 4,
+        "risk": 3,
+        "effort": 1
+      },
+      {
+        "text": "Who is responsible for building and maintaining the site?",
+        "type": "multiple_choice",
+        "options": [
+          "The builder builds and maintains",
+          "The client handles maintenance"
+        ],
+        "option_notes": [
+          {
+            "option": "The builder builds and maintains",
+            "note": "One point of contact, builder handles updates"
+          },
+          {
+            "option": "The client handles maintenance",
+            "note": "Client must learn tools, may need training"
+          }
+        ],
+        "explanation": "Clarifies who will keep the site running after launch.",
+        "suggested_answer": "The builder builds and maintains",
+        "suggestion_quote": null,
+        "linked_requirements": [
+          "REQ-019"
+        ],
+        "decision_area": "responsibilities",
+        "decision_key": null,
+        "impact": 4,
+        "risk": 3,
+        "effort": 1
+      },
+      {
+        "text": "How will revisions and approvals be handled?",
+        "type": "multiple_choice",
+        "options": [
+          "Client reviews and approves each stage",
+          "Builder delivers and client gives final sign‑off"
+        ],
+        "option_notes": [
+          {
+            "option": "Client reviews and approves each stage",
+            "note": "More feedback loops, clearer expectations"
+          },
+          {
+            "option": "Builder delivers and client gives final sign‑off",
+            "note": "Faster but risk of missed changes"
+          }
+        ],
+        "explanation": "Defines the process to ensure the final product meets expectations.",
+        "suggested_answer": "Client reviews and approves each stage",
+        "suggestion_quote": null,
+        "linked_requirements": [
+          "REQ-020"
+        ],
+        "decision_area": "process_revisions_and_approvals",
+        "decision_key": null,
+        "impact": 3,
+        "risk": 2,
+        "effort": 2
+      },
+      {
+        "text": "What defines when the project is complete?",
+        "type": "text",
+        "options": [],
+        "option_notes": [],
+        "explanation": "A clear definition of done helps both sides know when work is finished.",
+        "suggested_answer": null,
+        "suggestion_quote": null,
+        "linked_requirements": [
+          "REQ-021"
+        ],
+        "decision_area": "definition_of_done",
+        "decision_key": null,
+        "impact": 3,
+        "risk": 3,
+        "effort": 2
+      }
+    ]
+  }
+}

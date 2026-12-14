@@ -1,0 +1,38 @@
+{
+  "task": "scenarios",
+  "input_sha256": "9c3c59e08be1c2e8a73a51222a99563ad74892d14c876f3ca6329c8c6062df76",
+  "label": "Saved demo response: live gemini/gemini-3.5-flash-lite output for sample_bakery.txt, recorded 2026-12-06 (scenarios)",
+  "response": {
+    "adapted": [
+      {
+        "bank_key": "late_content",
+        "situation": "The anniversary sale is close and the photos from your nephew have not arrived."
+      },
+      {
+        "bank_key": "last_item_two_customers",
+        "situation": "Two customers try to order the same cake at the same moment."
+      },
+      {
+        "bank_key": "customer_cancels",
+        "situation": "A customer cancels an order the day before it is due."
+      }
+    ],
+    "extra": {
+      "title": "Anniversary sale launch date",
+      "situation": "March 3 is the anniversary sale, but March 10 is the absolute latest date for the launch.",
+      "decision_area": "timeline",
+      "responses": [
+        {
+          "label": "Launch March 3",
+          "rule": "The website must be ready by March 3 for the anniversary sale.",
+          "follow_up": "What features can we cut if time gets tight before March 3?"
+        },
+        {
+          "label": "Launch March 10",
+          "rule": "The website will launch by March 10 at the latest.",
+          "follow_up": "How will you handle online orders before the website is ready?"
+        }
+      ]
+    }
+  }
+}

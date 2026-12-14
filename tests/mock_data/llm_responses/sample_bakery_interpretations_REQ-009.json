@@ -1,0 +1,28 @@
+{
+  "task": "interpretations",
+  "input_sha256": "9c3c59e08be1c2e8a73a51222a99563ad74892d14c876f3ca6329c8c6062df76",
+  "label": "Saved demo response: live gemini/gemini-3.5-flash-lite output for sample_bakery.txt, recorded 2026-12-06 (interpretations_REQ-009)",
+  "response": {
+    "readings": [
+      {
+        "label": "Nephew provides digital image files",
+        "description": "The client gets digital photo files delivered by their nephew to include on the website.",
+        "consequences": [
+          "The project team needs a way to receive files from the nephew.",
+          "Development depends on receiving these external files on time."
+        ],
+        "follow_up": "How will your nephew be sending the photos to us?"
+      },
+      {
+        "label": "Nephew manages website photo updates",
+        "description": "The client gets the nephew handling the photo uploading process directly on the website.",
+        "consequences": [
+          "The system requires a backend or content management interface for the nephew.",
+          "Additional instructions or training might be needed for the nephew."
+        ],
+        "follow_up": "Will your nephew be uploading the photos directly to the website himself?"
+      }
+    ]
+  },
+  "key": "REQ-009"
+}

@@ -1,0 +1,28 @@
+{
+  "task": "interpretations",
+  "input_sha256": "9c3c59e08be1c2e8a73a51222a99563ad74892d14c876f3ca6329c8c6062df76",
+  "label": "Saved demo response: live gemini/gemini-3.5-flash-lite output for sample_bakery.txt, recorded 2026-12-06 (interpretations_REQ-003)",
+  "response": {
+    "readings": [
+      {
+        "label": "Static visual gallery only",
+        "description": "Under this reading, customers view static photographs of cakes on the website without any ordering or customization features.",
+        "consequences": [
+          "Lower technical effort because no shopping cart or checkout is required.",
+          "Risk that this does not fulfill the separate online ordering requirement."
+        ],
+        "follow_up": "Did you mean for the website to only display pictures of cakes without any way to purchase them online?"
+      },
+      {
+        "label": "Interactive menu with ordering",
+        "description": "Under this reading, customers view the cakes as part of an interactive product catalog that directly connects to the online ordering system.",
+        "consequences": [
+          "Higher build effort to integrate product display with payment and ordering functionality.",
+          "Requires clear categorization of cakes so customers can easily select what they want to order."
+        ],
+        "follow_up": "Would you like each cake displayed in the gallery to include a direct 'order now' option?"
+      }
+    ]
+  },
+  "key": "REQ-003"
+}

@@ -1,0 +1,28 @@
+{
+  "task": "interpretations",
+  "input_sha256": "9c3c59e08be1c2e8a73a51222a99563ad74892d14c876f3ca6329c8c6062df76",
+  "label": "Saved demo response: live gemini/gemini-3.5-flash-lite output for sample_bakery.txt, recorded 2026-12-06 (interpretations_REQ-008)",
+  "response": {
+    "readings": [
+      {
+        "label": "Strict deadline of March 3",
+        "description": "The client gets the website completed by March 3 for their anniversary sale.",
+        "consequences": [
+          "Forces a tighter schedule due to the earlier date.",
+          "Increases delivery risk if tasks are delayed."
+        ],
+        "follow_up": "Is March 3 a hard deadline that cannot be moved?"
+      },
+      {
+        "label": "Target date with later limit",
+        "description": "The client aims for March 3 but accepts completion as late as March 10.",
+        "consequences": [
+          "Allows more flexibility in managing the project timeline.",
+          "Resolves the conflict with the March 10 launch date."
+        ],
+        "follow_up": "Can we treat March 3 as a soft target as long as we launch by March 10?"
+      }
+    ]
+  },
+  "key": "REQ-008"
+}

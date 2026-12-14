@@ -1,0 +1,38 @@
+{
+  "task": "scenarios",
+  "input_sha256": "fb0fc9d02ed98f0e5e2771135ccde807d3e4b816a97f6dc0f3fc57852d9193f2",
+  "label": "Saved demo response: live groq/openai/gpt-oss-120b output for tech_fest.txt, recorded 2026-12-12 (scenarios)",
+  "response": {
+    "adapted": [
+      {
+        "bank_key": "late_content",
+        "situation": "The fest is approaching and the event descriptions and images from the organizers have not been provided."
+      },
+      {
+        "bank_key": "payment_fails",
+        "situation": "A student's payment fails during event registration checkout."
+      },
+      {
+        "bank_key": "extra_revision_request",
+        "situation": "After the platform design is approved, the organizers request a substantial new set of changes."
+      }
+    ],
+    "extra": {
+      "title": "Participant verification on event day",
+      "situation": "The organizers need a reliable way to verify that registered participants are present at the event.",
+      "decision_area": "process_revisions_and_approvals",
+      "responses": [
+        {
+          "label": "Require ID upload",
+          "rule": "Participants must upload a student ID for verification.",
+          "follow_up": "What type of ID should be accepted?"
+        },
+        {
+          "label": "On-site check-in QR",
+          "rule": "Generate QR codes for on-site check-in verification.",
+          "follow_up": "Should QR codes be sent via email or app notification?"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "task": "interpretations",
+  "input_sha256": "9c3c59e08be1c2e8a73a51222a99563ad74892d14c876f3ca6329c8c6062df76",
+  "label": "Saved demo response: live gemini/gemini-3.5-flash-lite output for sample_bakery.txt, recorded 2026-12-06 (interpretations_REQ-010)",
+  "response": {
+    "readings": [
+      {
+        "label": "Online payment during checkout",
+        "description": "Customers pay via an integrated online payment gateway at the exact moment they submit their online order.",
+        "consequences": [
+          "Requires integration with a third-party payment processor like Stripe or PayPal.",
+          "Increases development effort and testing complexity.",
+          "Introduces transaction fees and refund management considerations."
+        ],
+        "follow_up": "Which online payment gateway or processor would you like us to integrate with your website?"
+      },
+      {
+        "label": "Cash on pickup or delivery payment promise",
+        "description": "Customers indicate they will pay when they receive their order, without any immediate financial transaction taking place online.",
+        "consequences": [
+          "No payment gateway integration needed, reducing initial development time and cost.",
+          "Risk of unpaid orders or no-shows if customers do not pay upon pickup.",
+          "Does not handle actual monetary exchange digitally."
+        ],
+        "follow_up": "Do you want customers to pay cash or by card physically when they collect or receive their order?"
+      }
+    ]
+  },
+  "key": "REQ-010"
+}

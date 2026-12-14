@@ -1,0 +1,28 @@
+{
+  "task": "interpretations",
+  "input_sha256": "9c3c59e08be1c2e8a73a51222a99563ad74892d14c876f3ca6329c8c6062df76",
+  "label": "Saved demo response: live gemini/gemini-3.5-flash-lite output for sample_bakery.txt, recorded 2026-12-06 (interpretations_REQ-005)",
+  "response": {
+    "readings": [
+      {
+        "label": "Static list of items",
+        "description": "The menu page will display a static list of the bakery items without interactive ordering.",
+        "consequences": [
+          "Low effort to build",
+          "No online ordering capability on this page"
+        ],
+        "follow_up": "Would you like the menu page to only display items or should customers be able to order directly from it?"
+      },
+      {
+        "label": "Interactive ordering catalogue",
+        "description": "The menu page will function as a catalogue where customers can select items and place orders.",
+        "consequences": [
+          "Higher build effort",
+          "Integrates with online payment requirements"
+        ],
+        "follow_up": "Should the menu page also serve as the place where customers select items and place their orders?"
+      }
+    ]
+  },
+  "key": "REQ-005"
+}

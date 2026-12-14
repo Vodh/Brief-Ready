@@ -1,0 +1,149 @@
+{
+  "task": "extract",
+  "input_sha256": "fb0fc9d02ed98f0e5e2771135ccde807d3e4b816a97f6dc0f3fc57852d9193f2",
+  "label": "Saved demo response: live groq/openai/gpt-oss-120b output for tech_fest.txt, recorded 2026-12-12 (extract)",
+  "response": {
+    "requirements": [
+      {
+        "text": "Build an online platform for the college technical fest where students can register for events, participate in competitions and receive certificates.",
+        "quote": "We want to build an online platform for our college technical fest where students can register for events, participate in competitions and receive certificates.",
+        "start": null,
+        "end": null,
+        "category": "deliverable",
+        "proposed_status": "confirmed",
+        "decision_area": "deliverables",
+        "open_detail": null
+      },
+      {
+        "text": "Support both paid and free events.",
+        "quote": "Some events might be paid, while others will be free.",
+        "start": null,
+        "end": null,
+        "category": "feature",
+        "proposed_status": "confirmed",
+        "decision_area": "functions_and_content",
+        "open_detail": null
+      },
+      {
+        "text": "Allow participants to register individually or as teams, depending on the event.",
+        "quote": "Participants should be able to register individually or as teams, depending on the event.",
+        "start": null,
+        "end": null,
+        "category": "feature",
+        "proposed_status": "confirmed",
+        "decision_area": "functions_and_content",
+        "open_detail": null
+      },
+      {
+        "text": "Provide an approval system for registrations.",
+        "quote": "We need a proper approval system for registrations.",
+        "start": null,
+        "end": null,
+        "category": "feature",
+        "proposed_status": "confirmed",
+        "decision_area": "functions_and_content",
+        "open_detail": null
+      },
+      {
+        "text": "Give event coordinators a dashboard to manage participants and results.",
+        "quote": "Event coordinators should have their own dashboard to manage participants and results.",
+        "start": null,
+        "end": null,
+        "category": "feature",
+        "proposed_status": "confirmed",
+        "decision_area": "functions_and_content",
+        "open_detail": null
+      },
+      {
+        "text": "Send notifications to students about important updates.",
+        "quote": "Students should receive notifications about important updates.",
+        "start": null,
+        "end": null,
+        "category": "feature",
+        "proposed_status": "confirmed",
+        "decision_area": "functions_and_content",
+        "open_detail": null
+      },
+      {
+        "text": "Handle a large number of students without slowing down.",
+        "quote": "The platform should handle a large number of students without slowing down.",
+        "start": null,
+        "end": null,
+        "category": "constraint",
+        "proposed_status": "confirmed",
+        "decision_area": "quality_needs",
+        "open_detail": null
+      },
+      {
+        "text": "Ensure payments are secure and refunds are available if necessary.",
+        "quote": "Payments should be secure, and refunds should be available if necessary.",
+        "start": null,
+        "end": null,
+        "category": "constraint",
+        "proposed_status": "confirmed",
+        "decision_area": "constraints",
+        "open_detail": null
+      },
+      {
+        "text": "Include a leaderboard.",
+        "quote": "We also want a leaderboard",
+        "start": null,
+        "end": null,
+        "category": "feature",
+        "proposed_status": "confirmed",
+        "decision_area": "functions_and_content",
+        "open_detail": null
+      },
+      {
+        "text": "Provide a way to verify participants on the day of the event.",
+        "quote": "some way to verify participants on the day of the event",
+        "start": null,
+        "end": null,
+        "category": "feature",
+        "proposed_status": "unclear",
+        "decision_area": "functions_and_content",
+        "open_detail": "method of verification not specified"
+      },
+      {
+        "text": "Make the website look modern and be mobile‑friendly.",
+        "quote": "The website should look modern, be mobile-friendly",
+        "start": null,
+        "end": null,
+        "category": "constraint",
+        "proposed_status": "confirmed",
+        "decision_area": "quality_needs",
+        "open_detail": null
+      },
+      {
+        "text": "Have the website ready before the fest.",
+        "quote": "be ready before the fest",
+        "start": null,
+        "end": null,
+        "category": "deadline",
+        "proposed_status": "unclear",
+        "decision_area": "timeline",
+        "open_detail": "exact launch date not defined"
+      },
+      {
+        "text": "Finalize the project budget.",
+        "quote": null,
+        "start": null,
+        "end": null,
+        "category": "other",
+        "proposed_status": "missing",
+        "decision_area": "budget_and_resources",
+        "open_detail": "budget amount not defined"
+      },
+      {
+        "text": "Determine the exact launch date for the platform.",
+        "quote": null,
+        "start": null,
+        "end": null,
+        "category": "deadline",
+        "proposed_status": "missing",
+        "decision_area": "timeline",
+        "open_detail": "launch date not defined"
+      }
+    ]
+  }
+}

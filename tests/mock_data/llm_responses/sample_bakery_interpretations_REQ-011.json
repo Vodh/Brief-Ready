@@ -1,0 +1,28 @@
+{
+  "task": "interpretations",
+  "input_sha256": "9c3c59e08be1c2e8a73a51222a99563ad74892d14c876f3ca6329c8c6062df76",
+  "label": "Saved demo response: live gemini/gemini-3.5-flash-lite output for sample_bakery.txt, recorded 2026-12-06 (interpretations_REQ-011)",
+  "response": {
+    "readings": [
+      {
+        "label": "Strict March 3 deadline",
+        "description": "The client gets the website launched by March 3 for the anniversary sale, overriding the later March 10 date.",
+        "consequences": [
+          "Significantly reduces available development time to meet the March 3 anniversary sale.",
+          "Increases delivery risk if asset delivery from the nephew is delayed."
+        ],
+        "follow_up": "Do you want to prioritize the March 3 anniversary sale over the March 10 deadline?"
+      },
+      {
+        "label": "Flexible up to March 10",
+        "description": "The client gets the website launched anytime up to March 10, meaning the March 3 anniversary sale might be missed.",
+        "consequences": [
+          "Provides more time for building the website and integrating online payments.",
+          "Means the website will not be live for the March 3 anniversary sale mentioned earlier."
+        ],
+        "follow_up": "Is it acceptable if the website launches after the March 3 anniversary sale, as long as it is done by March 10?"
+      }
+    ]
+  },
+  "key": "REQ-011"
+}

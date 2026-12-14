@@ -1,0 +1,30 @@
+{
+  "task": "interpretations",
+  "input_sha256": "fb0fc9d02ed98f0e5e2771135ccde807d3e4b816a97f6dc0f3fc57852d9193f2",
+  "label": "Saved demo response: live groq/openai/gpt-oss-120b output for tech_fest.txt, recorded 2026-12-12 (interpretations_REQ-010)",
+  "response": {
+    "readings": [
+      {
+        "label": "Manual ID verification",
+        "description": "The client would receive a process where staff check participants' IDs or registration confirmations in person on the event day.",
+        "consequences": [
+          "Requires staff time and training for on‑site checks",
+          "Adds minimal development effort (simple lookup interface)",
+          "Risk of human error or bottlenecks at entry"
+        ],
+        "follow_up": "Will you use physical ID documents or printed registration confirmations for the manual check?"
+      },
+      {
+        "label": "Digital check‑in via QR code",
+        "description": "The client would receive a system that generates QR codes for each participant and scans them at the event to confirm attendance.",
+        "consequences": [
+          "Needs QR code generation and scanner integration",
+          "Involves development of a real‑time check‑in interface",
+          "Potential technical risk if network connectivity is poor"
+        ],
+        "follow_up": "Do you want participants to receive QR codes that are scanned on the day for verification?"
+      }
+    ]
+  },
+  "key": "REQ-010"
+}

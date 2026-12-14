@@ -1,0 +1,167 @@
+{
+  "task": "questions",
+  "input_sha256": "9c3c59e08be1c2e8a73a51222a99563ad74892d14c876f3ca6329c8c6062df76",
+  "label": "Saved demo response: live gemini/gemini-3.5-flash-lite output for sample_bakery.txt, recorded 2026-12-06 (questions); explanation and suggested_answer added by hand on 2026-12-07 (Claude Code draft, questions_v3 fields)",
+  "response": {
+    "questions": [
+      {
+        "impact": 5,
+        "risk": 5,
+        "effort": 2,
+        "text": "What is the final target date for launching the website?",
+        "type": "multiple_choice",
+        "options": [
+          "March 3",
+          "March 10",
+          "Other date"
+        ],
+        "linked_requirements": [
+          "REQ-008",
+          "REQ-011"
+        ],
+        "decision_area": "timeline",
+        "decision_key": "launch_date",
+        "explanation": "The request gives two different dates. One clear launch date lets the work be planned backwards from it.",
+        "suggested_answer": "March 10"
+      },
+      {
+        "impact": 4,
+        "risk": 4,
+        "effort": 2,
+        "text": "Which payment methods would you like to offer to your customers when they place orders online?",
+        "type": "multiple_choice",
+        "options": [
+          "Credit card",
+          "PayPal",
+          "Apple Pay / Google Pay"
+        ],
+        "linked_requirements": [
+          "REQ-012"
+        ],
+        "decision_area": "functions_and_content",
+        "decision_key": "gateway_selection",
+        "explanation": "Card payments are what most customers expect. Each extra payment method adds setup work and fees.",
+        "suggested_answer": "Credit card"
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 1,
+        "text": "Should the blog section be included in the initial launch or added in a later phase?",
+        "type": "multiple_choice",
+        "options": [
+          "Include in initial launch",
+          "Add in a later phase",
+          "Do not include"
+        ],
+        "linked_requirements": [
+          "REQ-007"
+        ],
+        "decision_area": "scope",
+        "decision_key": null,
+        "explanation": "A blog needs regular new posts. Adding it later keeps the first version smaller and on time.",
+        "suggested_answer": "Add in a later phase"
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "text": "Do you have any specific design styles, color preferences, or example websites in mind for the modern look?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-002"
+        ],
+        "decision_area": "quality_needs",
+        "decision_key": null,
+        "explanation": "\"Modern\" means different things to different people. Describing the look, or naming sites you like, makes it clear.",
+        "suggested_answer": "A clean, simple look using our logo colours"
+      },
+      {
+        "impact": 4,
+        "risk": 3,
+        "effort": 1,
+        "text": "What are the specific deliverables you expect at the end of this project?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-013"
+        ],
+        "decision_area": "deliverables",
+        "decision_key": null,
+        "explanation": "This lists exactly what you receive at the end, so nothing is forgotten.",
+        "suggested_answer": "A working website with the pages above, plus logins and short instructions"
+      },
+      {
+        "impact": 2,
+        "risk": 2,
+        "effort": 1,
+        "text": "Who are the main decision-makers on your team for reviewing and approving progress?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-014",
+          "REQ-016"
+        ],
+        "decision_area": "users_and_stakeholders",
+        "decision_key": null,
+        "explanation": "Knowing who gives feedback and final approval avoids mixed messages and delays.",
+        "suggested_answer": "Just me, the owner"
+      },
+      {
+        "impact": 4,
+        "risk": 4,
+        "effort": 2,
+        "text": "What is your total budget range for this website project?",
+        "type": "multiple_choice",
+        "options": [
+          "Under $1,000",
+          "$1,000 - $3,000",
+          "$3,000 - $5,000",
+          "Above $5,000"
+        ],
+        "linked_requirements": [
+          "REQ-015"
+        ],
+        "decision_area": "budget_and_resources",
+        "decision_key": "budget",
+        "explanation": "The budget decides how much can be built in the first version. A range is enough.",
+        "suggested_answer": "$1,000 - $3,000"
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "text": "How many rounds of revisions would you like to include during the design and build process?",
+        "type": "multiple_choice",
+        "options": [
+          "1 round",
+          "2 rounds",
+          "3 rounds"
+        ],
+        "linked_requirements": [
+          "REQ-017"
+        ],
+        "decision_area": "process_revisions_and_approvals",
+        "decision_key": "revision_rounds",
+        "explanation": "Agreeing the number of change rounds up front avoids extra costs and delays.",
+        "suggested_answer": "2 rounds"
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "text": "What criteria must be met for you to consider the website fully finished and ready?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-018"
+        ],
+        "decision_area": "definition_of_done",
+        "decision_key": null,
+        "explanation": "A clear finish line makes sign-off and final payment simple.",
+        "suggested_answer": "All pages work on phone and computer, and I have approved them"
+      }
+    ]
+  }
+}

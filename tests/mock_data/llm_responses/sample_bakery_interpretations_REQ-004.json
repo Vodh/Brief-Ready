@@ -1,0 +1,30 @@
+{
+  "task": "interpretations",
+  "input_sha256": "9c3c59e08be1c2e8a73a51222a99563ad74892d14c876f3ca6329c8c6062df76",
+  "label": "Saved demo response: live gemini/gemini-3.5-flash-lite output for sample_bakery.txt, recorded 2026-12-06 (interpretations_REQ-004)",
+  "response": {
+    "readings": [
+      {
+        "label": "Direct payment at ordering",
+        "description": "Under this reading, customers make a payment transaction immediately at the time they place their order online.",
+        "consequences": [
+          "Requires integration with a payment gateway to process transactions online.",
+          "Increases build effort and testing compared to a payment-free order submission form.",
+          "Introduces security and compliance requirements for handling payments."
+        ],
+        "follow_up": "Which payment gateway or processor should we integrate for online payments?"
+      },
+      {
+        "label": "Order submission without payment",
+        "description": "Under this reading, customers submit their orders online, but payment is handled separately rather than collected during the online checkout flow.",
+        "consequences": [
+          "Reduces build effort since no online payment gateway integration is needed.",
+          "Shifts payment collection to in-person or another offline method.",
+          "Does not align with the statement that customers should be able to pay when they order if interpreted strictly as immediate financial transaction."
+        ],
+        "follow_up": "How should customers pay when they order if we do not integrate an online payment gateway?"
+      }
+    ]
+  },
+  "key": "REQ-004"
+}
