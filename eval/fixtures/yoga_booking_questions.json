@@ -1,0 +1,153 @@
+{
+  "task": "questions",
+  "input_sha256": "0f020afd5a82f311ae0784808faa0d5a45cedbe3d56b190ca2f009a071f12989",
+  "label": "Saved eval response: live gemini/gemini-3.5-flash-lite output for eval case yoga_booking, recorded 2026-12-06 (questions)",
+  "response": {
+    "questions": [
+      {
+        "impact": 5,
+        "risk": 5,
+        "effort": 2,
+        "text": "What are the exact deliverables you expect to receive by the end of the project?",
+        "type": "multiple_choice",
+        "options": [
+          "A brand new website only",
+          "A website plus brand identity guidelines",
+          "A website plus printed marketing materials",
+          "A website and ongoing maintenance"
+        ],
+        "linked_requirements": [
+          "REQ-011"
+        ],
+        "decision_area": "deliverables",
+        "decision_key": null
+      },
+      {
+        "impact": 4,
+        "risk": 4,
+        "effort": 2,
+        "text": "What specific date does the summer term start?",
+        "type": "date",
+        "options": [],
+        "linked_requirements": [
+          "REQ-010"
+        ],
+        "decision_area": "timeline",
+        "decision_key": "launch_date"
+      },
+      {
+        "impact": 4,
+        "risk": 3,
+        "effort": 2,
+        "text": "Who will provide or source the photographs for the website?",
+        "type": "multiple_choice",
+        "options": [
+          "The client will provide all final photos",
+          "The freelancer will source stock photos",
+          "A professional photographer needs to be hired"
+        ],
+        "linked_requirements": [
+          "REQ-007"
+        ],
+        "decision_area": "inputs_and_dependencies",
+        "decision_key": "photography"
+      },
+      {
+        "impact": 4,
+        "risk": 3,
+        "effort": 3,
+        "text": "What specific design elements or reference websites capture the 'calm and premium' feel you are looking for?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-004"
+        ],
+        "decision_area": "quality_needs",
+        "decision_key": null
+      },
+      {
+        "impact": 4,
+        "risk": 4,
+        "effort": 3,
+        "text": "What is included in the project scope and what is explicitly excluded?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-012"
+        ],
+        "decision_area": "scope",
+        "decision_key": null
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "text": "Who are the primary users of the website and who is the main decision-maker for project approvals?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-013"
+        ],
+        "decision_area": "users_and_stakeholders",
+        "decision_key": null
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "text": "Are there any specific technical, brand, or legal constraints we should follow?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-014"
+        ],
+        "decision_area": "constraints",
+        "decision_key": null
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "text": "How will responsibilities and tasks be divided between your team and the builder?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-015"
+        ],
+        "decision_area": "responsibilities",
+        "decision_key": null
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "text": "How many revision rounds are included during the review and approval process?",
+        "type": "multiple_choice",
+        "options": [
+          "One revision round",
+          "Two revision rounds",
+          "Three revision rounds",
+          "Unlimited revisions until launch"
+        ],
+        "linked_requirements": [
+          "REQ-016"
+        ],
+        "decision_area": "process_revisions_and_approvals",
+        "decision_key": "revision_rounds"
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "text": "What criteria must be met for the project to be considered finished and ready for launch?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-017"
+        ],
+        "decision_area": "definition_of_done",
+        "decision_key": null
+      }
+    ]
+  }
+}

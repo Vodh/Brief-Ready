@@ -1,0 +1,109 @@
+{
+  "task": "extract",
+  "input_sha256": "0f020afd5a82f311ae0784808faa0d5a45cedbe3d56b190ca2f009a071f12989",
+  "label": "Saved eval response: live gemini/gemini-3.5-flash-lite output for eval case yoga_booking, recorded 2026-12-06 (extract)",
+  "response": {
+    "requirements": [
+      {
+        "text": "The client runs a small yoga studio.",
+        "quote": "I run a small yoga studio.",
+        "start": 10,
+        "end": 37,
+        "category": "other",
+        "proposed_status": "confirmed",
+        "decision_area": "goal",
+        "open_detail": null
+      },
+      {
+        "text": "The website must allow students to book classes online.",
+        "quote": "where students can book classes online",
+        "start": 54,
+        "end": 91,
+        "category": "feature",
+        "proposed_status": "confirmed",
+        "decision_area": "functions_and_content",
+        "open_detail": null
+      },
+      {
+        "text": "The website must display the weekly timetable.",
+        "quote": "see the weekly timetable.",
+        "start": 96,
+        "end": 119,
+        "category": "feature",
+        "proposed_status": "confirmed",
+        "decision_area": "functions_and_content",
+        "open_detail": null
+      },
+      {
+        "text": "The website should feel calm and premium.",
+        "quote": "We want it to feel calm and premium.",
+        "start": 120,
+        "end": 156,
+        "category": "constraint",
+        "proposed_status": "unclear",
+        "decision_area": "quality_needs",
+        "open_detail": "Specific visual style and branding elements need to be defined."
+      },
+      {
+        "text": "Students should get an email confirmation after booking.",
+        "quote": "Students should get an email confirmation after booking.",
+        "start": 157,
+        "end": 213,
+        "category": "feature",
+        "proposed_status": "confirmed",
+        "decision_area": "functions_and_content",
+        "open_detail": null
+      },
+      {
+        "text": "The client will provide class descriptions.",
+        "quote": "We'll provide the class descriptions;",
+        "start": 214,
+        "end": 251,
+        "category": "responsibility",
+        "proposed_status": "confirmed",
+        "decision_area": "inputs_and_dependencies",
+        "open_detail": null
+      },
+      {
+        "text": "Photos are still to be sorted.",
+        "quote": "photos are still to be sorted.",
+        "start": 252,
+        "end": 282,
+        "category": "responsibility",
+        "proposed_status": "unclear",
+        "decision_area": "inputs_and_dependencies",
+        "open_detail": "Who will source or provide the photos is not specified."
+      },
+      {
+        "text": "Budget is around $3,000.",
+        "quote": "Budget is around $3,000.",
+        "start": 283,
+        "end": 307,
+        "category": "constraint",
+        "proposed_status": "confirmed",
+        "decision_area": "budget_and_resources",
+        "open_detail": null
+      },
+      {
+        "text": "It must work on phones.",
+        "quote": "It must work on phones.",
+        "start": 308,
+        "end": 332,
+        "category": "constraint",
+        "proposed_status": "confirmed",
+        "decision_area": "quality_needs",
+        "open_detail": null
+      },
+      {
+        "text": "Launch is desired before the summer term starts.",
+        "quote": "We'd like to launch before the summer term starts.",
+        "start": 333,
+        "end": 381,
+        "category": "deadline",
+        "proposed_status": "unclear",
+        "decision_area": "timeline",
+        "open_detail": "Exact calendar date for the summer term start is not specified."
+      }
+    ]
+  }
+}

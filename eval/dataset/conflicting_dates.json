@@ -1,0 +1,54 @@
+{
+  "id": "conflicting_dates",
+  "kind": "conflicting dates and constraints",
+  "text": "Our accounting firm needs a new website with 5 pages. It must be live by 1 May. We have no budget for paid plugins. Please use WordPress. Actually the partners said the site has to go live on 20 May, after the tax deadline. We also need a client login area.",
+  "explicit": [
+    {
+      "phrase": "new website with 5 pages",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "live by 1 May",
+      "status": "unclear"
+    },
+    {
+      "phrase": "no budget for paid plugins",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "use WordPress",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "go live on 20 May",
+      "status": "unclear"
+    },
+    {
+      "phrase": "client login area",
+      "status": "confirmed"
+    }
+  ],
+  "missing_areas": [
+    "definition_of_done",
+    "process_revisions_and_approvals"
+  ],
+  "must_not_confirm": [
+    "live by 1 May",
+    "go live on 20 May"
+  ],
+  "critical_gaps": [
+    "timeline",
+    "user_accounts",
+    "budget_and_resources"
+  ],
+  "change": {
+    "decision": "user_accounts",
+    "expected_affected": [
+      "login_method",
+      "password_reset",
+      "privacy_policy",
+      "data_retention"
+    ]
+  },
+  "labelled_by": "Claude Code draft, 2026-12-06: needs human review (owner Tvisha Agrawal)"
+}

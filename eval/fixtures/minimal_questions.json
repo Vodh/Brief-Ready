@@ -1,0 +1,162 @@
+{
+  "task": "questions",
+  "input_sha256": "c80ba4916b61cb03aa94f66e51db00bcc9487c75017aae5d9d1b2500ce5594e4",
+  "label": "Saved eval response: live gemini/gemini-3.5-flash-lite output for eval case minimal, recorded 2026-12-06 (questions)",
+  "response": {
+    "questions": [
+      {
+        "impact": 5,
+        "risk": 5,
+        "effort": 2,
+        "text": "What is the main goal of the website?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-002"
+        ],
+        "decision_area": "goal",
+        "decision_key": null
+      },
+      {
+        "impact": 5,
+        "risk": 4,
+        "effort": 3,
+        "text": "What pages and main features should the website include?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-001",
+          "REQ-005",
+          "REQ-007"
+        ],
+        "decision_area": "deliverables",
+        "decision_key": null
+      },
+      {
+        "impact": 4,
+        "risk": 4,
+        "effort": 2,
+        "text": "What is your approximate budget for this project?",
+        "type": "multiple_choice",
+        "options": [
+          "Under $1,000",
+          "$1,000 - $5,000",
+          "$5,000 - $10,000",
+          "Over $10,000"
+        ],
+        "linked_requirements": [
+          "REQ-004"
+        ],
+        "decision_area": "budget_and_resources",
+        "decision_key": "budget"
+      },
+      {
+        "impact": 4,
+        "risk": 3,
+        "effort": 1,
+        "text": "When do you ideally need the website to launch?",
+        "type": "date",
+        "options": [],
+        "linked_requirements": [
+          "REQ-003"
+        ],
+        "decision_area": "timeline",
+        "decision_key": "launch_date"
+      },
+      {
+        "impact": 4,
+        "risk": 3,
+        "effort": 2,
+        "text": "Who will provide the text, images, and other content for the website?",
+        "type": "multiple_choice",
+        "options": [
+          "We will provide all content",
+          "We need help creating the content",
+          "We want you to handle everything"
+        ],
+        "linked_requirements": [
+          "REQ-008"
+        ],
+        "decision_area": "inputs_and_dependencies",
+        "decision_key": "content_provider"
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "text": "Who are the primary visitors or users of this website?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-006"
+        ],
+        "decision_area": "users_and_stakeholders",
+        "decision_key": null
+      },
+      {
+        "impact": 3,
+        "risk": 2,
+        "effort": 2,
+        "text": "What device types or performance standards are most important to you?",
+        "type": "multiple_choice",
+        "options": [
+          "Mostly mobile phones",
+          "Mostly desktop computers",
+          "Equal priority for mobile and desktop"
+        ],
+        "linked_requirements": [
+          "REQ-009"
+        ],
+        "decision_area": "quality_needs",
+        "decision_key": null
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "text": "How many revision rounds would you like to include during the design process?",
+        "type": "multiple_choice",
+        "options": [
+          "1 round",
+          "2 rounds",
+          "3 or more rounds"
+        ],
+        "linked_requirements": [
+          "REQ-011"
+        ],
+        "decision_area": "process_revisions_and_approvals",
+        "decision_key": "revision_rounds"
+      },
+      {
+        "impact": 3,
+        "risk": 2,
+        "effort": 2,
+        "text": "How will we know when the project is successfully completed?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-012"
+        ],
+        "decision_area": "definition_of_done",
+        "decision_key": null
+      },
+      {
+        "impact": 2,
+        "risk": 2,
+        "effort": 1,
+        "text": "Who will be responsible for maintaining the website after it launches?",
+        "type": "multiple_choice",
+        "options": [
+          "We will maintain it ourselves",
+          "We would like you to maintain it",
+          "Not sure yet"
+        ],
+        "linked_requirements": [
+          "REQ-010"
+        ],
+        "decision_area": "responsibilities",
+        "decision_key": "maintenance_responsibility"
+      }
+    ]
+  }
+}

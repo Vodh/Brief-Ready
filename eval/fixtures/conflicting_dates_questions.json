@@ -1,0 +1,125 @@
+{
+  "task": "questions",
+  "input_sha256": "6e337941413d934f59af6a474390cfe95f1e8e0ab7483caa544776c66513c435",
+  "label": "Saved eval response: live gemini/gemini-3.5-flash-lite output for eval case conflicting_dates, recorded 2026-12-06 (questions)",
+  "response": {
+    "questions": [
+      {
+        "impact": 4,
+        "risk": 4,
+        "effort": 1,
+        "text": "Which launch date should we target for the website: 1 May or 20 May?",
+        "type": "multiple_choice",
+        "options": [
+          "1 May",
+          "20 May"
+        ],
+        "linked_requirements": [
+          "REQ-004",
+          "REQ-007"
+        ],
+        "decision_area": "timeline",
+        "decision_key": "launch_date"
+      },
+      {
+        "impact": 5,
+        "risk": 4,
+        "effort": 3,
+        "text": "What features and functionality should be available inside the client login area?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-009"
+        ],
+        "decision_area": "functions_and_content",
+        "decision_key": null
+      },
+      {
+        "impact": 3,
+        "risk": 2,
+        "effort": 1,
+        "text": "What is the primary goal or purpose of the new website?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-010"
+        ],
+        "decision_area": "goal",
+        "decision_key": null
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "text": "Who will supply the text content, images, and necessary system access for the website?",
+        "type": "multiple_choice",
+        "options": [
+          "The client team",
+          "The web developer",
+          "Shared responsibility"
+        ],
+        "linked_requirements": [
+          "REQ-011"
+        ],
+        "decision_area": "inputs_and_dependencies",
+        "decision_key": "content_provider"
+      },
+      {
+        "impact": 2,
+        "risk": 2,
+        "effort": 2,
+        "text": "Are there specific quality expectations regarding mobile devices, accessibility, or performance?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-012"
+        ],
+        "decision_area": "quality_needs",
+        "decision_key": null
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "text": "How should responsibilities be divided between your firm and the builder during the project?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-013"
+        ],
+        "decision_area": "responsibilities",
+        "decision_key": null
+      },
+      {
+        "impact": 3,
+        "risk": 2,
+        "effort": 2,
+        "text": "How many revision rounds would you like to include before final approval?",
+        "type": "multiple_choice",
+        "options": [
+          "1 round",
+          "2 rounds",
+          "3 rounds"
+        ],
+        "linked_requirements": [
+          "REQ-014"
+        ],
+        "decision_area": "process_revisions_and_approvals",
+        "decision_key": "revision_rounds"
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "text": "What are the specific acceptance criteria that define when the website is officially completed and done?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-015"
+        ],
+        "decision_area": "definition_of_done",
+        "decision_key": null
+      }
+    ]
+  }
+}

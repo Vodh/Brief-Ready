@@ -1,0 +1,49 @@
+{
+  "task": "extract",
+  "input_sha256": "c80ba4916b61cb03aa94f66e51db00bcc9487c75017aae5d9d1b2500ce5594e4",
+  "label": "Saved eval response: live gemini/gemini-3.5-flash-lite output for eval case minimal, recorded 2026-12-06 (extract)",
+  "response": {
+    "requirements": [
+      {
+        "text": "The client wants a website.",
+        "quote": "Can you make us a website?",
+        "start": 0,
+        "end": 26,
+        "category": "deliverable",
+        "proposed_status": "unclear",
+        "decision_area": "deliverables",
+        "open_detail": "Specific details about what the website should contain or do are not provided."
+      },
+      {
+        "text": "Goal of the website is not specified.",
+        "quote": null,
+        "start": null,
+        "end": null,
+        "category": "other",
+        "proposed_status": "missing",
+        "decision_area": "goal",
+        "open_detail": "Why the project exists and what success looks like is missing."
+      },
+      {
+        "text": "Timeline and deadlines are not specified.",
+        "quote": null,
+        "start": null,
+        "end": null,
+        "category": "deadline",
+        "proposed_status": "missing",
+        "decision_area": "timeline",
+        "open_detail": "No launch date or milestones are given."
+      },
+      {
+        "text": "Budget is not specified.",
+        "quote": null,
+        "start": null,
+        "end": null,
+        "category": "constraint",
+        "proposed_status": "missing",
+        "decision_area": "budget_and_resources",
+        "open_detail": "No budget information has been provided."
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "task": "extract",
+  "input_sha256": "d8d25ae3ded0c177feb92d7be864f36a536133499612957fed7a2abf559f6fcf",
+  "label": "Saved eval response: live gemini/gemini-3.5-flash-lite output for eval case typos, recorded 2026-12-06 (extract)",
+  "response": {
+    "requirements": [
+      {
+        "text": "The project is a website for a dog grooming salon.",
+        "quote": "a websit for our dog grooming salon",
+        "start": 12,
+        "end": 46,
+        "category": "deliverable",
+        "proposed_status": "confirmed",
+        "decision_area": "deliverables",
+        "open_detail": null
+      },
+      {
+        "text": "The website needs a gallery of past grooms.",
+        "quote": "a gallary of past grooms",
+        "start": 53,
+        "end": 77,
+        "category": "feature",
+        "proposed_status": "confirmed",
+        "decision_area": "functions_and_content",
+        "open_detail": null
+      },
+      {
+        "text": "The website needs a price list.",
+        "quote": "a price list",
+        "start": 82,
+        "end": 94,
+        "category": "feature",
+        "proposed_status": "confirmed",
+        "decision_area": "functions_and_content",
+        "open_detail": null
+      },
+      {
+        "text": "Clients should be able to book appointments online.",
+        "quote": "clients shoud be able to book apointments online.",
+        "start": 96,
+        "end": 147,
+        "category": "feature",
+        "proposed_status": "confirmed",
+        "decision_area": "functions_and_content",
+        "open_detail": null
+      },
+      {
+        "text": "The website should look professional.",
+        "quote": "we want it lookin profesional.",
+        "start": 148,
+        "end": 178,
+        "category": "other",
+        "proposed_status": "unclear",
+        "decision_area": "quality_needs",
+        "open_detail": "Professional visual styling needs more specific definition or brand guidelines."
+      },
+      {
+        "text": "The deadline is the end of June.",
+        "quote": "deadlne is end of june",
+        "start": 179,
+        "end": 201,
+        "category": "deadline",
+        "proposed_status": "confirmed",
+        "decision_area": "timeline",
+        "open_detail": null
+      },
+      {
+        "text": "The budget is 1500 dollars.",
+        "quote": "budjet 1500 dollars.",
+        "start": 203,
+        "end": 222,
+        "category": "constraint",
+        "proposed_status": "confirmed",
+        "decision_area": "budget_and_resources",
+        "open_detail": null
+      }
+    ]
+  }
+}

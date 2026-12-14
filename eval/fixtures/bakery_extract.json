@@ -1,0 +1,129 @@
+{
+  "task": "extract",
+  "input_sha256": "9c3c59e08be1c2e8a73a51222a99563ad74892d14c876f3ca6329c8c6062df76",
+  "label": "Saved eval response: live gemini/gemini-3.5-flash-lite output for eval case bakery, recorded 2026-12-06 (extract)",
+  "response": {
+    "requirements": [
+      {
+        "text": "The client is a small family bakery.",
+        "quote": "We're a small family bakery",
+        "start": 10,
+        "end": 37,
+        "category": "other",
+        "proposed_status": "confirmed",
+        "decision_area": "goal",
+        "open_detail": null
+      },
+      {
+        "text": "The website should have a modern look.",
+        "quote": "modern website",
+        "start": 49,
+        "end": 63,
+        "category": "feature",
+        "proposed_status": "unclear",
+        "decision_area": "quality_needs",
+        "open_detail": "Specify brand style guidelines and what 'modern' entails."
+      },
+      {
+        "text": "Customers can see cakes on the website.",
+        "quote": "see our cakes",
+        "start": 75,
+        "end": 88,
+        "category": "feature",
+        "proposed_status": "confirmed",
+        "decision_area": "functions_and_content",
+        "open_detail": null
+      },
+      {
+        "text": "Customers can place orders online.",
+        "quote": "place orders online",
+        "start": 93,
+        "end": 111,
+        "category": "feature",
+        "proposed_status": "confirmed",
+        "decision_area": "functions_and_content",
+        "open_detail": null
+      },
+      {
+        "text": "The website should have a menu page.",
+        "quote": "a menu page",
+        "start": 133,
+        "end": 144,
+        "category": "deliverable",
+        "proposed_status": "confirmed",
+        "decision_area": "scope",
+        "open_detail": null
+      },
+      {
+        "text": "The website should have an about page with their story.",
+        "quote": "an about page with our story",
+        "start": 149,
+        "end": 177,
+        "category": "deliverable",
+        "proposed_status": "confirmed",
+        "decision_area": "scope",
+        "open_detail": null
+      },
+      {
+        "text": "A blog might be added later.",
+        "quote": "maybe a blog later",
+        "start": 186,
+        "end": 202,
+        "category": "feature",
+        "proposed_status": "unclear",
+        "decision_area": "scope",
+        "open_detail": "Determine if the blog is in scope for the initial launch or deferred."
+      },
+      {
+        "text": "The project deadline is ideally March 3 for an anniversary sale.",
+        "quote": "ideally by March 3 because that's our anniversary sale",
+        "start": 231,
+        "end": 286,
+        "category": "deadline",
+        "proposed_status": "unclear",
+        "decision_area": "timeline",
+        "open_detail": "Clarify if March 3 is a firm deadline or flexible target."
+      },
+      {
+        "text": "The nephew will send the photos.",
+        "quote": "Our nephew will send the photos.",
+        "start": 288,
+        "end": 320,
+        "category": "responsibility",
+        "proposed_status": "confirmed",
+        "decision_area": "inputs_and_dependencies",
+        "open_detail": null
+      },
+      {
+        "text": "Customers should be able to pay when they order.",
+        "quote": "Customers should be able to pay when they order.",
+        "start": 321,
+        "end": 369,
+        "category": "feature",
+        "proposed_status": "confirmed",
+        "decision_area": "functions_and_content",
+        "open_detail": null
+      },
+      {
+        "text": "The launch should be on March 10 at the latest.",
+        "quote": "the launch should be on March 10 at the latest",
+        "start": 383,
+        "end": 427,
+        "category": "deadline",
+        "proposed_status": "confirmed",
+        "decision_area": "timeline",
+        "open_detail": null
+      },
+      {
+        "text": "Payment gateway and methods need to be defined.",
+        "quote": null,
+        "start": null,
+        "end": null,
+        "category": "feature",
+        "proposed_status": "missing",
+        "decision_area": "functions_and_content",
+        "open_detail": "Specify which payment processors or methods (credit card, cash on pickup, etc.) are required for online orders."
+      }
+    ]
+  }
+}

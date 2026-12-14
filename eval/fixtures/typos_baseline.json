@@ -1,0 +1,44 @@
+{
+  "task": "baseline",
+  "input_sha256": "d8d25ae3ded0c177feb92d7be864f36a536133499612957fed7a2abf559f6fcf",
+  "label": "Saved eval response: live gemini/gemini-3.5-flash-lite output for eval case typos, recorded 2026-12-06 (baseline)",
+  "response": {
+    "requirements": [
+      {
+        "text": "Build a website for a dog grooming salon",
+        "quote": "we need a websit for our dog grooming salon",
+        "status": "confirmed"
+      },
+      {
+        "text": "Include a gallery of past grooms",
+        "quote": "needs a gallary of past grooms",
+        "status": "confirmed"
+      },
+      {
+        "text": "Include a price list",
+        "quote": "a price list",
+        "status": "confirmed"
+      },
+      {
+        "text": "Enable clients to book appointments online",
+        "quote": "clients shoud be able to book apointments online",
+        "status": "confirmed"
+      },
+      {
+        "text": "Professional visual design",
+        "quote": "we want it lookin profesional",
+        "status": "confirmed"
+      },
+      {
+        "text": "Deadline by the end of June",
+        "quote": "deadlne is end of june",
+        "status": "confirmed"
+      },
+      {
+        "text": "Budget of 1500 dollars",
+        "quote": "budjet 1500 dollars",
+        "status": "confirmed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "typos",
+  "kind": "typos and informal wording",
+  "text": "hi we need a websit for our dog grooming salon, needs a gallary of past grooms and a price list. clients shoud be able to book apointments online. we want it lookin profesional. deadlne is end of june, budjet 1500 dollars.",
+  "explicit": [
+    {
+      "phrase": "websit for our dog grooming salon",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "gallary of past grooms",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "price list",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "book apointments online",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "lookin profesional",
+      "status": "unclear"
+    },
+    {
+      "phrase": "deadlne is end of june",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "budjet 1500 dollars",
+      "status": "confirmed"
+    }
+  ],
+  "missing_areas": [
+    "definition_of_done",
+    "process_revisions_and_approvals",
+    "responsibilities"
+  ],
+  "must_not_confirm": [
+    "lookin profesional"
+  ],
+  "critical_gaps": [
+    "booking",
+    "quality_needs"
+  ],
+  "change": {
+    "decision": "booking",
+    "expected_affected": [
+      "availability_rules",
+      "booking_confirmation",
+      "cancellation_policy"
+    ]
+  },
+  "labelled_by": "Claude Code draft, 2026-12-06: needs human review (owner Tvisha Agrawal)"
+}

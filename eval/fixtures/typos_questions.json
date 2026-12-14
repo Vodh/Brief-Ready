@@ -1,0 +1,140 @@
+{
+  "task": "questions",
+  "input_sha256": "d8d25ae3ded0c177feb92d7be864f36a536133499612957fed7a2abf559f6fcf",
+  "label": "Saved eval response: live gemini/gemini-3.5-flash-lite output for eval case typos, recorded 2026-12-06 (questions)",
+  "response": {
+    "questions": [
+      {
+        "impact": 5,
+        "risk": 5,
+        "effort": 1,
+        "text": "What is the main purpose of your new website?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-008"
+        ],
+        "decision_area": "goal",
+        "decision_key": null
+      },
+      {
+        "impact": 4,
+        "risk": 4,
+        "effort": 2,
+        "text": "What pages or features should be included in the scope of this project?",
+        "type": "multiple_choice",
+        "options": [
+          "Gallery, price list, and online booking only",
+          "Gallery, price list, online booking, and customer accounts",
+          "Gallery, price list, online booking, and a blog"
+        ],
+        "linked_requirements": [
+          "REQ-009"
+        ],
+        "decision_area": "scope",
+        "decision_key": null
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "text": "Who is the primary audience for this website?",
+        "type": "multiple_choice",
+        "options": [
+          "Local pet owners looking for dog grooming services",
+          "Existing clients booking their regular appointments",
+          "Both new and existing clients"
+        ],
+        "linked_requirements": [
+          "REQ-010"
+        ],
+        "decision_area": "users_and_stakeholders",
+        "decision_key": null
+      },
+      {
+        "impact": 4,
+        "risk": 4,
+        "effort": 2,
+        "text": "Do you have existing brand guidelines or specific visual styles in mind to achieve a professional look?",
+        "type": "multiple_choice",
+        "options": [
+          "We have a logo and brand colors ready",
+          "We want you to create a professional design from scratch",
+          "We have examples of other websites we like"
+        ],
+        "linked_requirements": [
+          "REQ-005"
+        ],
+        "decision_area": "quality_needs",
+        "decision_key": null
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 1,
+        "text": "Who will supply the text, photos, and other content for the website?",
+        "type": "multiple_choice",
+        "options": [
+          "We will provide all text and photos",
+          "We need help creating the content",
+          "A mix of both"
+        ],
+        "linked_requirements": [
+          "REQ-011"
+        ],
+        "decision_area": "inputs_and_dependencies",
+        "decision_key": "content_provider"
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 1,
+        "text": "How will responsibilities be divided between your team and the builder?",
+        "type": "multiple_choice",
+        "options": [
+          "Builder handles everything technical and design-related",
+          "We handle content and testing while the builder handles development"
+        ],
+        "linked_requirements": [
+          "REQ-012"
+        ],
+        "decision_area": "responsibilities",
+        "decision_key": null
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 1,
+        "text": "How many rounds of revisions would you like during the design and review process?",
+        "type": "multiple_choice",
+        "options": [
+          "1 to 2 revision rounds",
+          "3 to 4 revision rounds",
+          "Unlimited revisions until launch"
+        ],
+        "linked_requirements": [
+          "REQ-013"
+        ],
+        "decision_area": "process_revisions_and_approvals",
+        "decision_key": "revision_rounds"
+      },
+      {
+        "impact": 4,
+        "risk": 4,
+        "effort": 2,
+        "text": "What signifies that the project is officially finished and ready for launch?",
+        "type": "multiple_choice",
+        "options": [
+          "All requested pages and features are working on the live site",
+          "Final client sign-off and payment",
+          "Passing a specific checklist of tests"
+        ],
+        "linked_requirements": [
+          "REQ-014"
+        ],
+        "decision_area": "definition_of_done",
+        "decision_key": null
+      }
+    ]
+  }
+}

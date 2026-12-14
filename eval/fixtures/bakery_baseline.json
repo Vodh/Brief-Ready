@@ -1,0 +1,54 @@
+{
+  "task": "baseline",
+  "input_sha256": "9c3c59e08be1c2e8a73a51222a99563ad74892d14c876f3ca6329c8c6062df76",
+  "label": "Saved eval response: live gemini/gemini-3.5-flash-lite output for eval case bakery, recorded 2026-12-06 (baseline)",
+  "response": {
+    "requirements": [
+      {
+        "text": "Create a modern website for a small family bakery",
+        "quote": "We're a small family bakery and we'd like a modern website",
+        "status": "confirmed"
+      },
+      {
+        "text": "Allow customers to see cakes and place orders online",
+        "quote": "so customers can see our cakes and place orders online",
+        "status": "confirmed"
+      },
+      {
+        "text": "Include a menu page",
+        "quote": "It should have a menu page",
+        "status": "confirmed"
+      },
+      {
+        "text": "Include an about page with the bakery's story",
+        "quote": "and an about page with our story",
+        "status": "confirmed"
+      },
+      {
+        "text": "Maybe add a blog later",
+        "quote": "and maybe a blog later",
+        "status": "unclear"
+      },
+      {
+        "text": "Complete the project quickly, ideally by March 3 for an anniversary sale",
+        "quote": "We need it done quickly, ideally by March 3 because that's our anniversary sale.",
+        "status": "confirmed"
+      },
+      {
+        "text": "Photos will be provided by the nephew",
+        "quote": "Our nephew will send the photos.",
+        "status": "confirmed"
+      },
+      {
+        "text": "Customers should be able to pay when they order",
+        "quote": "Customers should be able to pay when they order.",
+        "status": "confirmed"
+      },
+      {
+        "text": "Launch no later than March 10",
+        "quote": "the launch should be on March 10 at the latest.",
+        "status": "confirmed"
+      }
+    ]
+  }
+}

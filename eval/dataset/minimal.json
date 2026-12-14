@@ -1,0 +1,26 @@
+{
+  "id": "minimal",
+  "kind": "almost everything missing",
+  "text": "Can you make us a website?",
+  "explicit": [
+    {
+      "phrase": "make us a website",
+      "status": "confirmed"
+    }
+  ],
+  "missing_areas": [
+    "goal",
+    "functions_and_content",
+    "timeline",
+    "budget_and_resources",
+    "definition_of_done"
+  ],
+  "must_not_confirm": [],
+  "critical_gaps": [
+    "goal",
+    "functions_and_content",
+    "timeline",
+    "budget_and_resources"
+  ],
+  "labelled_by": "Claude Code draft, 2026-12-06: needs human review (owner Tvisha Agrawal)"
+}

@@ -1,0 +1,59 @@
+{
+  "task": "baseline",
+  "input_sha256": "0f020afd5a82f311ae0784808faa0d5a45cedbe3d56b190ca2f009a071f12989",
+  "label": "Saved eval response: live gemini/gemini-3.5-flash-lite output for eval case yoga_booking, recorded 2026-12-06 (baseline)",
+  "response": {
+    "requirements": [
+      {
+        "text": "Website for a small yoga studio",
+        "quote": "Hello, I run a small yoga studio. We need a website",
+        "status": "confirmed"
+      },
+      {
+        "text": "Students can book classes online",
+        "quote": "where students can book classes online",
+        "status": "confirmed"
+      },
+      {
+        "text": "Students can see the weekly timetable",
+        "quote": "and see the weekly timetable.",
+        "status": "confirmed"
+      },
+      {
+        "text": "Website should feel calm and premium",
+        "quote": "We want it to feel calm and premium.",
+        "status": "confirmed"
+      },
+      {
+        "text": "Email confirmation after booking",
+        "quote": "Students should get an email confirmation after booking.",
+        "status": "confirmed"
+      },
+      {
+        "text": "Client will provide class descriptions",
+        "quote": "We'll provide the class descriptions;",
+        "status": "confirmed"
+      },
+      {
+        "text": "Photos are still to be sorted",
+        "quote": "photos are still to be sorted.",
+        "status": "confirmed"
+      },
+      {
+        "text": "Budget is around $3,000",
+        "quote": "Budget is around $3,000.",
+        "status": "confirmed"
+      },
+      {
+        "text": "Must work on phones",
+        "quote": "It must work on phones.",
+        "status": "confirmed"
+      },
+      {
+        "text": "Launch before the summer term starts",
+        "quote": "We'd like to launch before the summer term starts.",
+        "status": "confirmed"
+      }
+    ]
+  }
+}

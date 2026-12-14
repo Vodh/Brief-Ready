@@ -1,0 +1,99 @@
+{
+  "task": "extract",
+  "input_sha256": "6e337941413d934f59af6a474390cfe95f1e8e0ab7483caa544776c66513c435",
+  "label": "Saved eval response: live gemini/gemini-3.5-flash-lite output for eval case conflicting_dates, recorded 2026-12-06 (extract)",
+  "response": {
+    "requirements": [
+      {
+        "text": "The client is an accounting firm.",
+        "quote": "Our accounting firm",
+        "start": 0,
+        "end": 19,
+        "category": "other",
+        "proposed_status": "confirmed",
+        "decision_area": "users_and_stakeholders",
+        "open_detail": null
+      },
+      {
+        "text": "The project requires a new website.",
+        "quote": "needs a new website",
+        "start": 24,
+        "end": 43,
+        "category": "deliverable",
+        "proposed_status": "confirmed",
+        "decision_area": "deliverables",
+        "open_detail": null
+      },
+      {
+        "text": "The website must have 5 pages.",
+        "quote": "with 5 pages",
+        "start": 44,
+        "end": 56,
+        "category": "constraint",
+        "proposed_status": "confirmed",
+        "decision_area": "scope",
+        "open_detail": null
+      },
+      {
+        "text": "The website must be live by 1 May.",
+        "quote": "It must be live by 1 May.",
+        "start": 58,
+        "end": 84,
+        "category": "deadline",
+        "proposed_status": "unclear",
+        "decision_area": "timeline",
+        "open_detail": "There is a conflict regarding the live date, as 20 May is also mentioned."
+      },
+      {
+        "text": "There is no budget for paid plugins.",
+        "quote": "We have no budget for paid plugins.",
+        "start": 85,
+        "end": 120,
+        "category": "constraint",
+        "proposed_status": "confirmed",
+        "decision_area": "budget_and_resources",
+        "open_detail": null
+      },
+      {
+        "text": "WordPress must be used as the platform.",
+        "quote": "Please use WordPress.",
+        "start": 121,
+        "end": 141,
+        "category": "constraint",
+        "proposed_status": "confirmed",
+        "decision_area": "constraints",
+        "open_detail": null
+      },
+      {
+        "text": "The site has to go live on 20 May.",
+        "quote": "the site has to go live on 20 May",
+        "start": 165,
+        "end": 198,
+        "category": "deadline",
+        "proposed_status": "unclear",
+        "decision_area": "timeline",
+        "open_detail": "There is a conflicting deadline stating 1 May."
+      },
+      {
+        "text": "The website needs a client login area.",
+        "quote": "We also need a client login area.",
+        "start": 218,
+        "end": 251,
+        "category": "feature",
+        "proposed_status": "confirmed",
+        "decision_area": "functions_and_content",
+        "open_detail": null
+      },
+      {
+        "text": "Define the specific functionality and features required within the client login area.",
+        "quote": null,
+        "start": null,
+        "end": null,
+        "category": "feature",
+        "proposed_status": "missing",
+        "decision_area": "functions_and_content",
+        "open_detail": "The request asks for a client login area but does not specify what users can do inside it."
+      }
+    ]
+  }
+}

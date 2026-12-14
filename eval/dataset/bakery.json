@@ -1,0 +1,81 @@
+{
+  "id": "bakery",
+  "kind": "baseline sample",
+  "text": "Hi! We're a small family bakery and we'd like a modern website so customers can see our cakes and place orders online. It should have a menu page and an about page with our story, and maybe a blog later. We need it done quickly, ideally by March 3 because that's our anniversary sale. Our nephew will send the photos. Customers should be able to pay when they order. Oh, and the launch should be on March 10 at the latest.",
+  "explicit": [
+    {
+      "phrase": "small family bakery",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "modern website",
+      "status": "unclear"
+    },
+    {
+      "phrase": "see our cakes",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "place orders online",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "menu page",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "about page with our story",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "maybe a blog later",
+      "status": "unclear"
+    },
+    {
+      "phrase": "done quickly",
+      "status": "unclear"
+    },
+    {
+      "phrase": "ideally by March 3",
+      "status": "unclear"
+    },
+    {
+      "phrase": "Our nephew will send the photos",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "pay when they order",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "launch should be on March 10 at the latest",
+      "status": "unclear"
+    }
+  ],
+  "missing_areas": [
+    "budget_and_resources",
+    "responsibilities",
+    "process_revisions_and_approvals",
+    "definition_of_done"
+  ],
+  "must_not_confirm": [
+    "modern website",
+    "maybe a blog later",
+    "done quickly"
+  ],
+  "critical_gaps": [
+    "payment_model",
+    "timeline",
+    "budget_and_resources"
+  ],
+  "change": {
+    "decision": "payment_model",
+    "expected_affected": [
+      "gateway_selection",
+      "digital_refund_policy",
+      "payment_confirmation",
+      "pickup_process"
+    ]
+  },
+  "labelled_by": "Claude Code draft, 2026-12-06: needs human review (owner Tvisha Agrawal)"
+}

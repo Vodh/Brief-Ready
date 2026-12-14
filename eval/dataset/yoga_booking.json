@@ -1,0 +1,65 @@
+{
+  "id": "yoga_booking",
+  "kind": "booking flow, approximate budget",
+  "text": "Hello, I run a small yoga studio. We need a website where students can book classes online and see the weekly timetable. We want it to feel calm and premium. Students should get an email confirmation after booking. We'll provide the class descriptions; photos are still to be sorted. Budget is around $3,000. It must work on phones. We'd like to launch before the summer term starts.",
+  "explicit": [
+    {
+      "phrase": "book classes online",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "see the weekly timetable",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "feel calm and premium",
+      "status": "unclear"
+    },
+    {
+      "phrase": "email confirmation after booking",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "We'll provide the class descriptions",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "photos are still to be sorted",
+      "status": "unclear"
+    },
+    {
+      "phrase": "Budget is around $3,000",
+      "status": "unclear"
+    },
+    {
+      "phrase": "must work on phones",
+      "status": "confirmed"
+    },
+    {
+      "phrase": "launch before the summer term starts",
+      "status": "unclear"
+    }
+  ],
+  "missing_areas": [
+    "process_revisions_and_approvals",
+    "definition_of_done"
+  ],
+  "must_not_confirm": [
+    "feel calm and premium",
+    "photos are still to be sorted"
+  ],
+  "critical_gaps": [
+    "booking",
+    "timeline",
+    "quality_needs"
+  ],
+  "change": {
+    "decision": "booking",
+    "expected_affected": [
+      "availability_rules",
+      "booking_confirmation",
+      "cancellation_policy"
+    ]
+  },
+  "labelled_by": "Claude Code draft, 2026-12-06: needs human review (owner Tvisha Agrawal)"
+}

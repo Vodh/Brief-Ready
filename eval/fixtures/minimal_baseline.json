@@ -1,0 +1,14 @@
+{
+  "task": "baseline",
+  "input_sha256": "c80ba4916b61cb03aa94f66e51db00bcc9487c75017aae5d9d1b2500ce5594e4",
+  "label": "Saved eval response: live gemini/gemini-3.5-flash-lite output for eval case minimal, recorded 2026-12-06 (baseline)",
+  "response": {
+    "requirements": [
+      {
+        "text": "Build a website",
+        "quote": "Can you make us a website?",
+        "status": "confirmed"
+      }
+    ]
+  }
+}

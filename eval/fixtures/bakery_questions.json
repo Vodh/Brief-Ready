@@ -1,0 +1,154 @@
+{
+  "task": "questions",
+  "input_sha256": "9c3c59e08be1c2e8a73a51222a99563ad74892d14c876f3ca6329c8c6062df76",
+  "label": "Saved eval response: live gemini/gemini-3.5-flash-lite output for eval case bakery, recorded 2026-12-06 (questions)",
+  "response": {
+    "questions": [
+      {
+        "impact": 5,
+        "risk": 5,
+        "effort": 2,
+        "text": "What is the final target launch date for the website?",
+        "type": "multiple_choice",
+        "options": [
+          "March 3",
+          "March 10"
+        ],
+        "linked_requirements": [
+          "REQ-008",
+          "REQ-011"
+        ],
+        "decision_area": "timeline",
+        "decision_key": "timeline"
+      },
+      {
+        "impact": 4,
+        "risk": 4,
+        "effort": 3,
+        "text": "Which payment methods or gateway would you like to offer to customers when they place orders online?",
+        "type": "multiple_choice",
+        "options": [
+          "Credit card",
+          "PayPal",
+          "Multiple options"
+        ],
+        "linked_requirements": [
+          "REQ-012"
+        ],
+        "decision_area": "functions_and_content",
+        "decision_key": "gateway_selection"
+      },
+      {
+        "impact": 4,
+        "risk": 3,
+        "effort": 2,
+        "text": "Should the blog be included in the initial launch of the website or deferred to a later phase?",
+        "type": "multiple_choice",
+        "options": [
+          "Include in initial launch",
+          "Defer to a later phase"
+        ],
+        "linked_requirements": [
+          "REQ-007"
+        ],
+        "decision_area": "scope",
+        "decision_key": null
+      },
+      {
+        "impact": 3,
+        "risk": 2,
+        "effort": 2,
+        "text": "Are there any specific style preferences, examples, or brand guidelines you have in mind for the modern look of the website?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-002"
+        ],
+        "decision_area": "quality_needs",
+        "decision_key": null
+      },
+      {
+        "impact": 4,
+        "risk": 4,
+        "effort": 3,
+        "text": "What specific deliverables are expected from this project?",
+        "type": "multiple_choice",
+        "options": [
+          "Website design and development only",
+          "Website plus ongoing maintenance",
+          "Website plus content setup"
+        ],
+        "linked_requirements": [
+          "REQ-013"
+        ],
+        "decision_area": "deliverables",
+        "decision_key": null
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 1,
+        "text": "Who is the primary contact person authorized to make decisions for this project?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-014"
+        ],
+        "decision_area": "users_and_stakeholders",
+        "decision_key": null
+      },
+      {
+        "impact": 4,
+        "risk": 4,
+        "effort": 2,
+        "text": "What is the allocated budget for this project?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-015"
+        ],
+        "decision_area": "budget_and_resources",
+        "decision_key": "budget"
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "text": "How will responsibilities be divided between your team and the builder during the project?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-016"
+        ],
+        "decision_area": "responsibilities",
+        "decision_key": null
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "text": "What is the process for reviewing, requesting revisions, and approving the work?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-017"
+        ],
+        "decision_area": "process_revisions_and_approvals",
+        "decision_key": null
+      },
+      {
+        "impact": 3,
+        "risk": 3,
+        "effort": 2,
+        "text": "How will we determine when the project is officially complete and ready for final sign-off?",
+        "type": "text",
+        "options": [],
+        "linked_requirements": [
+          "REQ-018"
+        ],
+        "decision_area": "definition_of_done",
+        "decision_key": null
+      }
+    ]
+  }
+}

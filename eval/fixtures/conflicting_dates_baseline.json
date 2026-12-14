@@ -1,0 +1,39 @@
+{
+  "task": "baseline",
+  "input_sha256": "6e337941413d934f59af6a474390cfe95f1e8e0ab7483caa544776c66513c435",
+  "label": "Saved eval response: live gemini/gemini-3.5-flash-lite output for eval case conflicting_dates, recorded 2026-12-06 (baseline)",
+  "response": {
+    "requirements": [
+      {
+        "text": "The project is for an accounting firm website with 5 pages.",
+        "quote": "Our accounting firm needs a new website with 5 pages.",
+        "status": "confirmed"
+      },
+      {
+        "text": "The website must be live by 1 May.",
+        "quote": "It must be live by 1 May.",
+        "status": "unclear"
+      },
+      {
+        "text": "There is no budget for paid plugins.",
+        "quote": "We have no budget for paid plugins.",
+        "status": "confirmed"
+      },
+      {
+        "text": "The website must use WordPress.",
+        "quote": "Please use WordPress.",
+        "status": "confirmed"
+      },
+      {
+        "text": "The website has to go live on 20 May, after the tax deadline.",
+        "quote": "Actually the partners said the site has to go live on 20 May, after the tax deadline.",
+        "status": "confirmed"
+      },
+      {
+        "text": "The website needs a client login area.",
+        "quote": "We also need a client login area.",
+        "status": "confirmed"
+      }
+    ]
+  }
+}
