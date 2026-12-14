@@ -1,0 +1,26 @@
+# Opposite wording (E07/E08 contradiction check, Improvement 3).
+#
+# When a client's answer uses a word from one side of a pair and the request uses a word from the
+# other side for the same item, BriefReady does NOT treat them as the same thing. Both are kept,
+# a conflict is raised, and the item stays out of "Must implement" until a person decides
+#.
+#
+# Matching: case-insensitive, whole word or phrase. A word preceded within three words by
+# no / not / without / don't / never counts as negated and is ignored.
+# Keep pairs clearly opposite: a false alarm costs the user a click, a missed one costs a rebuild.
+#
+# DRAFT v1: owner Tvisha Agrawal (knowledge/). Hand-authored and human-editable.
+
+pairs:
+  - name: style era
+    a: [modern, contemporary, futuristic, cutting-edge, cutting edge, trendy]
+    b: [classic, traditional, vintage, retro, old-fashioned, old fashioned, rustic, antique]
+  - name: tone
+    a: [professional, corporate, formal, serious, businesslike]
+    b: [playful, fun, casual, quirky, cheeky, silly]
+  - name: visual density
+    a: [minimal, minimalist, minimalistic, uncluttered, sparse]
+    b: [busy, ornate, maximalist, cluttered, packed]
+  - name: colour
+    a: [muted, neutral colours, neutral colors, monochrome, black and white]
+    b: [colourful, colorful, vibrant, neon, multicoloured, multicolored]

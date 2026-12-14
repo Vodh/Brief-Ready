@@ -1,0 +1,165 @@
+{# Brief template (E10). Renders only validated registry data. Unresolved fields show "To be confirmed".
+   Each requirement appears once, in the Requirements table; other sections refer to it by ID. #}
+# Project brief (draft)
+
+{% if used_saved_responses %}
+> **Note:** this analysis used saved demo responses, not a live AI call.
+
+{% endif %}
+{% for notice in notices %}
+> **Note:** {{ notice }}
+
+{% endfor %}
+## Summary
+
+| Topic | What is agreed |
+|---|---|
+{% for label, value in fields.items() %}
+| {{ label | cell }} | {{ value | cell }} |
+{% endfor %}
+
+## Original request
+
+{{ original | blockquote }}
+{% if conflicts %}
+
+## Conflicts to resolve
+
+Nothing below is decided until these are settled with the client.
+
+{% for c in conflicts %}
+- **{{ c.id }}:** {{ c.description }}
+{% endfor %}
+{% endif %}
+
+## Requirements
+
+"In the request" says where an item stands against the client's words. "Sign-off" says whether you have approved it. They are separate: an item can be stated in the request and still need your sign-off.
+
+| ID | Requirement | Evidence | In the request | Sign-off |
+|---|---|---|---|---|
+{% for r in requirements %}
+| {{ r.id }} | {{ r.text | cell }}{% if r.detail %} *Open: {{ r.detail | cell }}*{% endif %} | {{ r.evidence | cell }} | {{ r.stage }} | {{ r.sign_off }} |
+{% endfor %}
+
+## Decisions made with the client
+
+{% for d in other_decisions %}
+- {{ d.question }} → **{{ d.answer }}** ({{ d.id }})
+{% endfor %}
+{% if answered_count and other_decisions | length < answered_count %}
+{% set shown = answered_count - other_decisions | length %}
+{% set where %}the Requirements table{% if checklist or not_included %} and the Deliverables checklist{% endif %}{% endset %}
+{% if shown == 1 %}
+- {% if other_decisions %}The other client answer{% else %}The client's answer{% endif %} is shown in {{ where }}, so it is not repeated here.
+{% else %}
+- {% if other_decisions %}The other {{ shown }}{% else %}All {{ shown }}{% endif %} client answers are shown in {{ where }}, so they are not repeated here.
+{% endif %}
+{% elif not answered_count %}
+- None yet
+{% endif %}
+{% if rules %}
+
+### Business rules chosen by the client
+
+{% for r in rules %}
+- **{{ r.title }}** ({{ r.id }}): {{ r.rule }}
+{% endfor %}
+{% endif %}
+{% if readings %}
+
+### Meanings confirmed for unclear wording
+
+{% for r in readings %}
+- {{ r.id }}: **{{ r.label }}**. {{ r.description }}
+{% endfor %}
+{% endif %}
+
+## Phased plan
+
+{% set open_count = remaining_questions | length + unasked | length %}
+1. **Clarify:** {% if open_count or conflicts %}settle {% if open_count %}{{ open_count }} open question{{ "s" if open_count != 1 }}{% endif %}{% if open_count and conflicts %} and {% endif %}{% if conflicts %}{{ conflicts | length }} conflict{{ "s" if conflicts | length != 1 }}{% endif %} with the client{% else %}nothing left to settle{% endif %}.
+2. **Build:** implement the approved items in the checklist below.
+3. **Review and accept:** check the work against the acceptance criteria.
+
+Timeline: {{ fields["Timeline"] }}
+
+## Deliverables checklist
+
+Only items the client stated or agreed to, and that you approved.
+
+{% for item in checklist %}
+- [ ] {{ item }}
+{% else %}
+- [ ] {{ tbc }} (no deliverable is confirmed and approved yet)
+{% endfor %}
+{% if to_confirm %}
+
+### Usually part of {{ project_types | join(" / ") }}: not confirmed yet
+
+Typical parts of this kind of project. The request does not settle them and the client has not agreed to them, so confirm each one before building it.
+
+{% for p in to_confirm %}
+- {{ p.label }} ({{ p.where }})
+{% endfor %}
+{% endif %}
+{% if not_included %}
+
+### Not included (the client said no)
+
+{% for item in not_included %}
+- {{ item }}
+{% endfor %}
+{% endif %}
+
+## Acceptance criteria
+
+{% for item in acceptance_criteria %}
+- [ ] {{ item }}
+{% else %}
+- [ ] {{ tbc }} (the request gives no definition of done)
+{% endfor %}
+
+## Remaining questions for the client
+
+{% for c in conflicts %}
+{{ loop.index }}. Settle {{ c.id }}: {{ c.description }} **{{ tbc }}.**
+{% endfor %}
+{% for q in remaining_questions %}
+{{ conflicts | length + loop.index }}. {{ q.text }} **{{ tbc }}.**
+{% if q.explanation %}
+   - Why it matters: {{ q.explanation }}
+{% endif %}
+{% if q.suggested_answer %}
+   - Suggested for beginners: {{ q.suggested_answer }} (AI suggestion, not agreed)
+{% endif %}
+{% endfor %}
+{% for u in unasked %}
+{{ conflicts | length + remaining_questions | length + loop.index }}. {{ u.question }} **{{ tbc }}.** ({{ u.id }} is still {{ u.status }}.)
+{% endfor %}
+{% if not remaining_questions and not unasked and not conflicts %}
+- None
+{% endif %}
+
+## Semantic Lock
+
+**Must implement**
+{% for e in lock.must_implement %}
+- {{ e.item_id }}: {{ e.text }}
+{% else %}
+- Nothing yet (items enter here once confirmed and approved)
+{% endfor %}
+
+**Must not implement**
+{% for e in lock.must_not_implement %}
+- {{ e.item_id }}: {{ e.text }}
+{% else %}
+- Nothing yet
+{% endfor %}
+
+**Must not decide without approval** (details in the Requirements table)
+{% for reason, ids in waiting.items() %}
+- {{ reason }}: {{ ids | join(", ") }}
+{% else %}
+- Nothing
+{% endfor %}

@@ -1,0 +1,89 @@
+# Hedge and vague terms (E01). A term found inside a requirement's quote forces Unclear
+# and adds the `vague` flag, unless a human approves otherwise.
+#
+# Matching rule (for E01): case-insensitive, whole-word or whole-phrase match.
+# Each group gives the reason shown to the user and a hint for the clarifying question.
+#
+# DRAFT v1: owner Tvisha Agrawal (knowledge/). Hand-authored and human-editable.
+
+vague_quality:
+  reason: Subjective quality word with no measurable meaning.
+  question_hint: Ask for an example, reference site or measurable standard.
+  terms:
+    - modern
+    - simple
+    - clean
+    - nice
+    - beautiful
+    - sleek
+    - professional
+    - user-friendly
+    - user friendly
+    - intuitive
+    - fancy
+    - attractive
+    - eye-catching
+    - minimal
+    - high quality
+    - best
+    - proper     # "a proper approval system": proper by whose standard? (added 2026-12-12)
+    - properly
+
+vague_time:
+  reason: Time word with no date.
+  question_hint: Ask for a calendar date or a number of days or weeks.
+  terms:
+    - asap
+    - as soon as possible
+    - soon
+    - quickly
+    - quick
+    - fast
+    - shortly
+    - urgent
+    - urgently
+    - in a few days
+    - in a few weeks
+    - early next month
+    - whenever
+
+hedge:
+  reason: Hedged or non-committal wording, so this is not a firm requirement.
+  question_hint: Ask whether this is required, optional or out of scope.
+  terms:
+    - maybe
+    - perhaps
+    - possibly
+    - probably
+    - might
+    - ideally
+    - if possible
+    - if necessary  # "refunds should be available if necessary": when is it necessary? (2026-12-12)
+    - if needed
+    - flexible
+    - mostly
+    - roughly
+    - something like
+    - kind of
+    - sort of
+    - nice to have
+    - optional
+    - we'll see
+    - not sure
+
+vague_quantity:
+  reason: Amount or scope is not specified.
+  question_hint: Ask for an exact number or a list.
+  terms:
+    - a few
+    - some
+    - several
+    - many
+    - lots of
+    - large number   # "a large number of students": how many? (added 2026-12-12)
+    - large numbers
+    - a bunch of
+    - various
+    - etc
+    - and so on
+    - and more

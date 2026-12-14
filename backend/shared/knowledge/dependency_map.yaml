@@ -1,0 +1,112 @@
+# Lightweight dependency map for E08: a plain adjacency list, no NetworkX.
+#
+# Shape of each entry:
+#   <node_key>:
+#     label: human-readable name
+#     condition: "<decision_key> == <value>"   # optional: the node applies only when this holds
+#     affects: [<decision_key>, ...]           # decisions that depend on this node
+#     question: "..."                          # optional: plain question that settles the
+#                                              # condition's decision (used by E03 to ask
+#                                              # prerequisites first)
+#     why: "..."                               # optional: one plain line on why the question matters
+#     note: "..."                              # optional: one line on what this value gives and costs
+#     suggested: <value>                       # optional: beginner default for the condition's
+#                                              # decision (shown as a suggestion, never an answer)
+#     signals: [phrase, ...]                   # optional: wording that says the condition HOLDS.
+#                                              # Used to detect contradictions (Improvement 3):
+#                                              # two items, or an answer and an item, pointing at
+#                                              # different values of one decision become a conflict
+#                                              # to ask about. A phrase preceded by no/not/without/
+#                                              # don't counts as saying the condition does NOT hold.
+#
+# Semantics (one level of traversal is enough for the MVP):
+#   dependents(d)            -> `affects` of every node whose key is d, or whose condition is on d
+#   irrelevant_after(d, v)   -> `affects` of nodes whose condition is on d but whose value != v
+#   impact_flags(changed d)  -> every dependent gets `impact_review`. Nothing is deleted.
+#
+# DRAFT v1: owner Tvisha Agrawal (knowledge/). Generic small-business website decisions.
+
+online_payment:
+  label: Online payment
+  condition: "payment_model == online"
+  note: "Paid online when people order or register; needs a payment provider, fees and a refund policy."
+  affects: [gateway_selection, digital_refund_policy, payment_confirmation]
+  # Neutral wording: this is asked for shops, event registrations, bookings... The online store
+  # question set (project_types.yaml) keeps its own "customers ... orders" wording.
+  question: "How should people pay: online or in person?"
+  why: Online payment needs a payment provider, fees and a refund policy. Paying in person is simpler to start with.
+  suggested: in_person
+  signals: [pay online, online payment, online payments, card payment, card payments, pay by card,
+            checkout, stripe, paypal, apple pay, google pay]
+
+in_person_payment:
+  label: Pay in person
+  condition: "payment_model == in_person"
+  note: "Simplest to start: no fees or provider; payment is collected face to face."
+  affects: [pickup_process, no_show_policy]
+  signals: [pay at pickup, pay on pickup, pay in person, pay in store, pay in the shop,
+            pay at the shop, pay on collection, pay at collection, cash on delivery, pay cash]
+
+online_ordering:
+  label: Online ordering
+  condition: "ordering == online"
+  note: "Orders come in any time; someone must check and handle them daily."
+  affects: [payment_model, order_confirmation, stock_tracking, order_notifications]
+  question: Should customers be able to order online through the website?
+  why: Online ordering adds an order form, notifications and someone to handle orders every day.
+  signals: [order online, orders online, online orders, online ordering, online shop, online store,
+            shopping cart, add to cart]
+
+user_accounts:
+  label: Customer accounts
+  condition: "user_accounts == yes"
+  note: "Repeat customers log in, but it adds passwords and personal-data rules."
+  affects: [login_method, password_reset, privacy_policy, data_retention]
+  question: Should customers be able to create accounts on the site?
+  why: Accounts mean logins, password resets and storing personal data, which adds work and privacy rules.
+  signals: [customer accounts, user accounts, client login, login area, log in, sign up,
+            create an account, member area, members area]
+
+multiple_languages:
+  label: Multiple languages
+  condition: "languages == multiple"
+  note: "Reaches more people, but every page is written and updated twice."
+  affects: [translation_responsibility, language_switcher]
+  question: Does the site need to be in more than one language?
+  why: Every extra language means translating and updating each page twice.
+  signals: [multilingual, bilingual, two languages, several languages, translated, translations]
+
+client_edits_content:
+  label: Client edits content themselves
+  condition: "content_updates == client"
+  note: "No fee for small changes, but needs an editor and a short training."
+  affects: [cms_choice, client_training]
+  question: Will you update the site's content yourself after launch?
+  why: If you update it yourself, the site needs a simple editor and a short training session.
+  signals: [update it ourselves, update the site ourselves, edit it ourselves, edit the content ourselves]
+
+booking:
+  label: Bookings / appointments
+  condition: "booking == yes"
+  note: "Customers book any time, but it needs a calendar and cancellation rules."
+  affects: [availability_rules, booking_confirmation, cancellation_policy]
+  question: Should customers be able to book appointments or reservations online?
+  why: Online booking needs a calendar, reminders and rules for cancellations.
+  signals: [book online, online booking, online bookings, book classes, book appointments,
+            book apointments, book a table, reservations online]
+
+content_provider:
+  label: Who provides content
+  affects: [copywriting_scope, timeline, photography]
+
+page_count:
+  label: Number of pages
+  affects: [design_scope, timeline, budget]
+
+hosting_owner:
+  label: Who hosts the site
+  affects: [domain_setup, maintenance_responsibility, budget]
+
+launch_date:
+  label: Launch date
+  affects: [phased_plan, revision_rounds]

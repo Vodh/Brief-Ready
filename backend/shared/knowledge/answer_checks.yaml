@@ -1,0 +1,116 @@
+# Answer checks and the follow-up ladder (E03 / E07): when is a client's typed answer not
+# enough to build from, and what easier question comes next?
+#
+# Code decides "not enough" with these lists; it never asks the AI whether an answer is enough.
+# The AI may only reword the easier follow-up that code has already decided to ask.
+#
+# Only TYPED answers are checked (text questions, or a custom answer to a choice question).
+# Picking an offered option, yes/no, a number or a date is always specific enough.
+#
+# Hand-authored and human-editable. Matching is case-insensitive, whole word or phrase.
+
+# Phrases that mean "I don't know": the answer settles nothing.
+unsure:
+  - not sure
+  - unsure
+  - no idea
+  - don't know
+  - dont know
+  - do not know
+  - idk
+  - dunno
+  - no clue
+  - not decided
+  - undecided
+  - tbd
+  - to be decided
+  - whatever
+  - anything
+  - any is fine
+  - doesn't matter
+  - does not matter
+  - you decide
+  - up to you
+  - depends
+  - it depends
+  - we'll see
+  - not yet
+
+# Words that hedge or blur an answer. (Taste words such as "modern" or "clean" are NOT here:
+# they are a fair answer to "what look do you want?".)
+hedges:
+  - maybe
+  - perhaps
+  - possibly
+  - probably
+  - might
+  - roughly
+  - something like
+  - kind of
+  - sort of
+  - around
+  - approximately
+  - more or less
+  - ish
+  - soon
+  - asap
+  - as soon as possible
+  - shortly
+  - whenever
+  - at some point
+  - eventually
+
+  - some
+  - a few
+  - several
+  - many
+  - lots
+  - a bunch
+  - various
+  - etc
+
+# A question needs a date when it is a date question, sits in the timeline area, or reads
+# like one of these. Its typed answer must then name a date, a month, a weekday or a number.
+# (Plain "when" is not a cue: "When should the project count as finished?" is not about a date.)
+date_cues: [what date, which date, by when, deadline, launch date, go-live date, go live date,
+            ready by, start date, end date, when do you need, when should it launch,
+            when should the site, when should the website]
+# A question needs a number when it is a number question, sits in the budget area, or reads
+# like one of these. Its typed answer must then contain a number.
+number_cues: [how many, how much, budget, price, cost, number of, quantity]
+# Areas where a count is a process choice, not a fact about the client's business, so a
+# beginner default is fine ("2 rounds of changes"). Elsewhere, counts, dates and money are
+# never suggested unless the request itself points at them.
+suggestable_count_areas: [process_revisions_and_approvals, scope, quality_needs]
+
+# Easier follow-ups, from round 1 to round 3. Each round is easier than the last:
+#   round 1: a choice of up to four concrete answers
+#   round 2: a choice of two
+#   round 3: one yes/no proposal ("Shall we go with ...?"); "No" ends the loop
+# {topic} is the parent question's topic in plain words, {said} is the client's typed answer.
+ladder:
+  round_1: 'You said "{said}". Which of these is closest?'
+  round_2: "Just two choices: which is closer to what you need?"
+  round_3: 'Shall we go with "{option}" for now? You can change it later.'
+  why_round_1: "Picking the closest option settles it."
+  why_round_2: "Two choices make it quicker."
+  why_round_3: 'One last check. "Yes" settles it; "No" leaves it open to talk through with the client.'
+
+# Ready-made choices for answers that need a date or a number, when the question offers none.
+# Dates are written relative to today, so they never point at the past.
+date_choices:
+  - {months: 1, label: "Within a month"}
+  - {months: 3, label: "In 1 to 3 months"}
+  - {months: 6, label: "In 3 to 6 months"}
+  - {months: 12, label: "In 6 to 12 months"}
+# Money is in Indian rupees (₹), written with Indian digit grouping (₹1,00,000 = 1 lakh).
+budget_choices:
+  - Under ₹25,000
+  - ₹25,000 to ₹1,00,000
+  - ₹1,00,000 to ₹3,00,000
+  - More than ₹3,00,000
+count_choices:
+  - 1 to 5
+  - 6 to 20
+  - 21 to 100
+  - More than 100

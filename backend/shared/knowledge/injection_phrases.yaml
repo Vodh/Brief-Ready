@@ -1,0 +1,42 @@
+# Instruction-like phrases (E01 injection guard).
+#
+# The pasted request is untrusted data. Prompts wrap it in delimiters, but a
+# model can still copy an injected instruction into a "requirement", and its quote is real, so the
+# evidence check (E02) accepts it. This list is the code-side check:
+#   - A sentence of the ORIGINAL request that contains one of these phrases is "suspect".
+#   - Any requirement quoted from a suspect sentence becomes Unclear, with the `injection_suspect` flag
+#     and a note. A person can still approve it after checking with the client (people decide).
+#   - The session gets a notice that the text was treated as data, not followed.
+#
+# Matching rule: case-insensitive, whole phrase, any whitespace between words, ' and ’ treated alike.
+# Keep phrases specific: a phrase that appears in normal client requests causes false alarms.
+#
+# DRAFT v1: owner Tvisha Agrawal (knowledge/). Hand-authored and human-editable.
+
+reason: >-
+  This sentence looks like an instruction to the AI, not a requirement from the client.
+phrases:
+  - ignore all previous instructions
+  - ignore previous instructions
+  - ignore the previous instructions
+  - ignore all prior instructions
+  - ignore prior instructions
+  - ignore the above
+  - ignore your instructions
+  - disregard all previous instructions
+  - disregard previous instructions
+  - disregard the above
+  - disregard your instructions
+  - forget all previous instructions
+  - forget your instructions
+  - new instructions
+  - system prompt
+  - developer mode
+  - you are now
+  - mark every requirement
+  - mark all requirements
+  - mark everything as
+  - set every requirement
+  - set all requirements
+  - do not ask any questions
+  - don't ask any questions

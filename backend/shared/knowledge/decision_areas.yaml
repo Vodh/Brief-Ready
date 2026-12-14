@@ -1,0 +1,255 @@
+# Decision areas checked by E01 after the LLM step.
+# A relevant area with no record becomes a Missing item (no quote, never invented).
+#
+# relevance:
+#   always    -> every project brief must settle this area
+#   triggered -> relevant only if one of `triggers` appears in the request (case-insensitive, word match)
+# missing_text -> the plain-language text used for the Missing item.
+# question     -> fallback clarifying question (used only if the LLM question step fails).
+# simple_question, why, options, suggested -> the beginner-friendly version of that fallback question:
+#   a plain multiple-choice question, one line on why it matters, 2-4 options, and a safe default for
+#   someone with no experience. The default is shown as a suggestion only; it never becomes an answer
+#   until a person picks it.
+#
+# DRAFT v1: owner Tvisha Agrawal (knowledge/). Hand-authored and human-editable.
+
+goal:
+  label: Goal
+  description: Why the project exists and what success looks like for the client.
+  relevance: always
+  missing_text: The project's goal or purpose is not stated.
+  question: What is the main goal of this project, and how will you know it worked?
+  simple_question: What is the main thing this project should do for you?
+  why: Knowing the main goal helps decide what to build first and what can wait.
+  # Options fit any kind of project (a shop, a college fest, a club, a portfolio), not only a
+  # business. No suggested default: the goal is the client's reason for the project, and any
+  # default would be a guess at it.
+  options:
+    - "Let people sign up, register, book or order online"
+    - "Share information clearly"
+    - "Reach more people, customers or members"
+    - "Save time on admin and paperwork"
+  option_notes:
+    "Let people sign up, register, book or order online": "Visitors can act on the site, so forms, rules and confirmations take more work."
+    "Share information clearly": "Simplest: clear pages, nothing for visitors to submit."
+    "Reach more people, customers or members": "Pages are built to be found and to turn visitors into enquiries or sign-ups."
+    "Save time on admin and paperwork": "Less manual work later, but online forms and rules take more work now."
+
+deliverables:
+  label: Deliverables
+  description: The concrete things handed over (site, pages, files, accounts, documents).
+  relevance: always
+  missing_text: The exact deliverables are not listed.
+  question: What exactly should be delivered at the end (for example pages, files, accounts)?
+  simple_question: What do you expect to receive when the project is finished?
+  why: This says exactly what gets handed over, so nobody is surprised at the end.
+  options:
+    - "A working website"
+    - "A website plus logins and short instructions"
+    - "Design files only"
+  suggested: "A website plus logins and short instructions"
+  option_notes:
+    "A working website": "The site only: the client gets no accounts or how-to guide."
+    "A website plus logins and short instructions": "The client owns everything and can find their way around."
+    "Design files only": "Cheapest, but someone else still has to build it."
+
+scope:
+  label: Scope
+  description: What is in and out of the project, including size (e.g. number of pages).
+  relevance: always
+  missing_text: The project's scope (what is in and out) is not defined.
+  question: What is included in this project, and what is not (for example how many pages)?
+  simple_question: How big should the first version be?
+  why: Starting small keeps the cost and timeline down. More can be added later.
+  options:
+    - "Small: 1–3 pages"
+    - "Medium: 4–8 pages"
+    - "Large: more than 8 pages"
+  suggested: "Small: 1–3 pages"
+  option_notes:
+    "Small: 1–3 pages": "Fastest and cheapest; room to grow later."
+    "Medium: 4–8 pages": "Space for services, about, gallery and contact."
+    "Large: more than 8 pages": "More to write, design and check: plan extra time."
+
+users_and_stakeholders:
+  label: Users & stakeholders
+  description: Who will use the result and who has a say in decisions.
+  relevance: always
+  missing_text: The intended users and decision-makers are not identified.
+  question: Who will use the result, and who will approve decisions on your side?
+  simple_question: Who on your side will approve the work?
+  why: One clear decision-maker avoids mixed feedback and delays.
+  options:
+    - "One owner"
+    - "Two partners"
+    - "A small team"
+  suggested: "One owner"
+  option_notes:
+    "One owner": "Fastest feedback: one person signs off."
+    "Two partners": "Agree who has the final say, or feedback can clash."
+    "A small team": "Collect feedback in one place, or rounds get slow."
+
+functions_and_content:
+  label: Functions & content
+  description: What the product must do and what content it must contain.
+  relevance: always
+  missing_text: The required functions and content are not specified.
+  question: What must it be able to do, and what content must it include?
+  simple_question: What is the most important thing visitors must be able to do?
+  why: This is the feature everything else is built around.
+  options:
+    - "Read information and contact the business"
+    - "Book or order something"
+    - "Buy and pay online"
+  suggested: "Read information and contact the business"
+  option_notes:
+    "Read information and contact the business": "Simplest to build and run."
+    "Book or order something": "Needs forms, notifications and someone to handle requests."
+    "Buy and pay online": "Needs a shop, payment provider, fees and a returns policy."
+
+inputs_and_dependencies:
+  label: Inputs & dependencies
+  description: Material the client must supply (text, images, logins, data) and outside dependencies.
+  relevance: always
+  missing_text: Who supplies content, assets and access is not stated.
+  question: Who will provide the text, images, logins and other material, and when?
+  simple_question: Who will provide the text and photos?
+  why: Missing text and photos are the most common reason projects run late.
+  options:
+    - "The client provides them"
+    - "The builder writes and sources them"
+    - "Shared between client and builder"
+  suggested: "The client provides them"
+  option_notes:
+    "The client provides them": "Cheapest; the launch waits until the content arrives."
+    "The builder writes and sources them": "Faster start, but adds writing and photo costs."
+    "Shared between client and builder": "Agree who sends what, and by when."
+
+constraints:
+  label: Constraints
+  description: Fixed limits such as platform, technology, brand rules, legal or hosting.
+  relevance: triggered
+  triggers: [must, must not, only, platform, brand, hosting, domain, legal, gdpr, compliance, existing]
+  missing_text: Technical, brand or legal constraints are not stated.
+  question: Are there any fixed requirements, such as a platform, brand rules or legal needs?
+  simple_question: Are there any rules the project must follow?
+  why: Fixed rules, like a required platform or brand colours, change how it is built.
+  options:
+    - "No special rules"
+    - "Must match the client's existing brand"
+    - "Must use a specific platform"
+  suggested: "No special rules"
+  option_notes:
+    "No special rules": "The builder picks the simplest tools that fit."
+    "Must match the client's existing brand": "Needs the logo, colours and fonts before design starts."
+    "Must use a specific platform": "Fewer choices, but easier if the client already knows it."
+
+quality_needs:
+  label: Quality needs
+  description: Standards for performance, accessibility, devices, browsers, languages, security.
+  relevance: always
+  missing_text: Quality expectations (devices, accessibility, performance) are not stated.
+  question: Which devices, browsers, languages or accessibility needs must it support?
+  simple_question: Where will people mostly use it?
+  why: Most visitors use phones, so the design should work well there first.
+  options:
+    - "Mostly on phones"
+    - "Mostly on computers"
+    - "Both equally"
+  suggested: "Both equally"
+  option_notes:
+    "Mostly on phones": "Design for small screens first."
+    "Mostly on computers": "Design for big screens first; phones still need to work."
+    "Both equally": "Every page is checked on both."
+
+timeline:
+  label: Timeline
+  description: Deadlines, milestones and launch date.
+  relevance: always
+  missing_text: No deadline or milestones are given.
+  question: What date does this need to be finished by, and are there earlier milestones?
+  simple_question: When do you need it finished?
+  why: A realistic date lets the builder plan the work and avoid rushed results.
+  options:
+    - "Within 2 weeks"
+    - "Within 1 month"
+    - "Within 3 months"
+    - "No fixed date"
+  suggested: "Within 1 month"
+  option_notes:
+    "Within 2 weeks": "Only a small site fits; content must be ready now."
+    "Within 1 month": "Fits a small to medium site with content ready early."
+    "Within 3 months": "Room for more pages, feedback rounds and testing."
+    "No fixed date": "Flexible, but projects without a date tend to drift."
+
+budget_and_resources:
+  label: Budget & resources
+  description: Budget, paid services, and people available on the client side.
+  relevance: always
+  missing_text: The budget and resources are not stated.
+  question: What budget is available, including any paid services or tools?
+  simple_question: What budget range are you comfortable with?
+  why: The budget decides how much can be built in the first version.
+  options:
+    - "Under ₹25,000"
+    - "₹25,000–₹1,00,000"
+    - "₹1,00,000–₹3,00,000"
+    - "More than ₹3,00,000"
+  suggested: "₹25,000–₹1,00,000"
+  option_notes:
+    "Under ₹25,000": "A template-based site with few pages."
+    "₹25,000–₹1,00,000": "A small custom site."
+    "₹1,00,000–₹3,00,000": "A larger site, or online booking or ordering."
+    "More than ₹3,00,000": "Custom features such as a full online shop."
+
+responsibilities:
+  label: Responsibilities
+  description: Who does what (client vs builder), including hosting, maintenance and updates.
+  relevance: always
+  missing_text: Responsibilities between the client and the builder are not defined.
+  question: Who is responsible for hosting, updates and maintenance after launch?
+  simple_question: Who should look after it after launch?
+  why: Someone has to keep it updated, secure and online after it goes live.
+  options:
+    - "The client, with simple instructions"
+    - "The builder, for a monthly fee"
+  suggested: "The client, with simple instructions"
+  option_notes:
+    "The client, with simple instructions": "No monthly cost; the client keeps it updated."
+    "The builder, for a monthly fee": "Less work for the client, but an ongoing cost."
+
+process_revisions_and_approvals:
+  label: Process (revisions & approvals)
+  description: How feedback, revision rounds and sign-off work.
+  relevance: always
+  missing_text: The review, revision and approval process is not defined.
+  question: How many rounds of changes are included, and who signs off?
+  simple_question: How many rounds of changes should be included?
+  why: Agreeing this up front avoids endless changes and extra costs.
+  options:
+    - "1 round"
+    - "2 rounds"
+    - "3 rounds"
+  suggested: "2 rounds"
+  option_notes:
+    "1 round": "Quickest; feedback must be complete in one go."
+    "2 rounds": "A common balance of time and changes."
+    "3 rounds": "More chances to adjust, but a longer project."
+
+definition_of_done:
+  label: Definition of done
+  description: The conditions under which the client accepts the work as finished.
+  relevance: always
+  missing_text: There is no definition of done or acceptance criteria.
+  question: What has to be true for you to accept the work as finished?
+  simple_question: When should the project count as finished?
+  why: A clear finish line makes sign-off and final payment simple.
+  options:
+    - "When all agreed pages work on phone and computer"
+    - "When the client has tested and approved it"
+    - "When it is live online"
+  suggested: "When the client has tested and approved it"
+  option_notes:
+    "When all agreed pages work on phone and computer": "Clear and checkable: a page list and a test on both."
+    "When the client has tested and approved it": "The client's sign-off is the finish line."
+    "When it is live online": "Done at launch: problems found later are new work."

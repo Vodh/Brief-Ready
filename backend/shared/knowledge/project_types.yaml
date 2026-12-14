@@ -1,0 +1,148 @@
+# Project types (E03 questions, E10 checklist).
+#
+# Some kinds of project always need the same decisions, even when the request never mentions
+# them. An online store, for example, needs product pages, a cart, delivery and returns. When a
+# request matches a type's `triggers`, E03 adds that type's questions (unless a question on the
+# same topic already exists), and E10 lists the type's parts in the brief:
+#   - parts the client agreed to (by answering) go in the deliverables checklist;
+#   - parts not settled yet are listed separately as "usually needed, not confirmed".
+# Nothing here is ever treated as a client decision on its own.
+#
+# Shape:
+#   <type_key>:
+#     label: plain name, used in the brief ("an online store")
+#     triggers: [phrase, ...]        # whole-word/phrase match, case-insensitive, on the request
+#     suggest:                       # beginner suggestions that fit this type better than the
+#       <decision_key>:              # generic default (e.g. an online store is paid online)
+#         value: <value>
+#         why: plain line shown under the question instead of the generic one
+#     parts:
+#       - key: decision key for the question (stable, snake_case)
+#         checklist: wording for the deliverables checklist
+#         covers: [word, ...]       # an existing question containing one of these words already
+#                                   # (pick specific words: "pay" would also match a budget question)
+#                                   # asks about this part, so no extra question is added
+#         question: plain question, at most ~20 words
+#         type: yes_no | multiple_choice
+#         options: [...]            # multiple_choice only, 2–4 options
+#         why: one plain line on why it matters
+#         suggested: safe default for a beginner (an option, or Yes/No)
+#         notes: {option: "one line on what it gives and costs"}   # optional; Yes/No for yes_no
+#         no_means_excluded: true   # yes_no only: "No" puts the part under "Not included"
+#
+# DRAFT v1: owner Tvisha Agrawal (knowledge/). Hand-authored and human-editable.
+
+online_store:
+  label: an online store
+  triggers: [online store, online shop, web shop, webshop, e-commerce, ecommerce, e-shop,
+             sell online, sell our products online, buy online, shop online, online shopping,
+             buy our products online, buy our clothes online, shopping cart, add to cart]
+  suggest:
+    payment_model:
+      value: online
+      why: An online store needs customers to pay online, which means a payment provider and its fees.
+  parts:
+    - key: product_catalogue
+      checklist: Product catalogue (product listing and product detail pages)
+      covers: [how many products, product range, catalogue, catalog, number of products]
+      question: About how many products will the store sell at launch?
+      type: multiple_choice
+      options: ["Up to 20", "20 to 100", "More than 100"]
+      why: The number of products decides how the catalogue, search and filters are built.
+      suggested: "Up to 20"
+      notes:
+        "Up to 20": "Quick to set up; easy to add more later."
+        "20 to 100": "Needs categories so people can find things."
+        "More than 100": "Needs search, filters and a quick way to upload products."
+    - key: product_variants
+      checklist: Product options such as size and colour
+      covers: [sizes, colours, colors, size or colour, size or color, variant, variants]  # not "size": project size
+      question: Do customers need to pick options like size or colour before buying?
+      type: yes_no
+      why: Sizes and colours need their own stock and prices, which changes how products are set up.
+      suggested: "Yes"
+      notes:
+        "Yes": "Each size or colour needs its own stock and maybe its own price."
+        "No": "Simpler: one version of each product."
+      no_means_excluded: true
+    - key: shopping_cart
+      checklist: Shopping cart and checkout
+      covers: [cart, basket, checkout]
+      question: Should customers be able to put several items in a cart and pay for them together?
+      type: yes_no
+      why: A cart lets people buy more than one item at once. Most online stores need one.
+      suggested: "Yes"
+      notes:
+        "Yes": "People can buy several items in one go."
+        "No": "Simpler, but one product per order."
+      no_means_excluded: true
+    - key: payment_model  # same key and options as dependency_map.yaml, so E08 rules apply
+      checklist: Payment
+      covers: [payment, payments, customers pay, pay for their orders, pay online, pay in person]  # not "pay": budget
+      question: How should customers pay for their orders?
+      type: multiple_choice
+      options: ["Online", "In person"]
+      why: An online store needs customers to pay online, which means a payment provider and its fees.
+      suggested: "Online"
+      notes:
+        "Online": "Paid at checkout; needs a payment provider and its fees."
+        "In person": "No fees or provider, but no payment until you meet."
+    - key: delivery
+      checklist: Delivery options
+      covers: [delivery, shipping, ship orders, postage, courier, pickup, pick up]  # not "deliver": deliverables
+      question: How will orders get to customers?
+      type: multiple_choice
+      options: ["Delivery by post or courier", "Pickup only", "Both delivery and pickup"]
+      why: Delivery needs shipping prices and addresses. Pickup needs opening times and a place.
+      suggested: "Delivery by post or courier"
+      notes:
+        "Delivery by post or courier": "Needs shipping prices and addresses at checkout."
+        "Pickup only": "No shipping to set up, but only local customers."
+        "Both delivery and pickup": "Most choice for customers; two processes to run."
+    - key: returns_policy
+      checklist: Returns and refunds policy page
+      covers: [returns, return items, refund, refunds, exchanges]  # not "return": return visitors
+      question: Will customers be able to return items for a refund?
+      type: multiple_choice
+      options: ["Yes, within 14 days", "Yes, within 30 days", "No returns"]
+      why: Customers expect a clear returns policy, and in many countries it is a legal requirement.
+      suggested: "Yes, within 14 days"
+      notes:
+        "Yes, within 14 days": "Common minimum; many countries require it online."
+        "Yes, within 30 days": "Friendlier for customers; more returns to handle."
+        "No returns": "Check local law first: online buyers often have a legal right to return."
+    - key: order_management
+      checklist: Order management (see new orders and update their status)
+      covers: [manage orders, order management, new orders, handle orders, process orders,
+               fulfil, fulfill]
+      question: How do you want to see and handle new orders?
+      type: multiple_choice
+      options: ["An email for each order", "An admin page listing all orders", "Both"]
+      why: Someone has to see each order quickly and pack it, so this must be set up from day one.
+      suggested: "Both"
+      notes:
+        "An email for each order": "Simplest; fine for a few orders a day."
+        "An admin page listing all orders": "Easier to track many orders and their status."
+        "Both": "An email to notice orders, a page to manage them."
+    - key: stock_tracking
+      checklist: Stock tracking (sold-out items can't be bought)
+      covers: [stock levels, track stock, out of stock, inventory, sold out, sold-out]  # not "stock": stock photos
+      question: Should the site track stock and stop sales when an item sells out?
+      type: yes_no
+      why: Without stock tracking, people can buy items you no longer have.
+      suggested: "Yes"
+      notes:
+        "Yes": "Stops sales of items that are sold out."
+        "No": "Simpler, but people can buy items that are gone."
+      no_means_excluded: true
+    - key: order_emails
+      checklist: Order confirmation emails to customers
+      covers: [confirmation email, order email, receipt]
+      question: Should customers get an email confirming their order?
+      type: yes_no
+      why: A confirmation email reassures buyers and cuts down on "did my order go through?" messages.
+      suggested: "Yes"
+      notes:
+        "Yes": "Reassures buyers and cuts down on worried messages."
+        "No": "Simpler, but buyers get no receipt by email."
+      no_means_excluded: true

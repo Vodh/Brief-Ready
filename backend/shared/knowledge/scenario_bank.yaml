@@ -1,0 +1,100 @@
+# Curated scenario bank for E06.
+# The bank is used first. The LLM may only adapt wording or propose ONE extra scenario.
+# Each scenario offers 2-4 responses. A chosen response becomes an approved business rule
+# plus its one follow-up question.
+#
+# triggers: words in the request (case-insensitive) that make the scenario relevant.
+# decision_area: the key in decision_areas.yaml that the scenario helps settle.
+#
+# DRAFT v1: owner Tvisha Agrawal (knowledge/).
+
+last_item_two_customers:
+  title: Two customers want the last item
+  decision_area: functions_and_content
+  triggers: [order, orders, stock, shop, buy, cart, sell]
+  situation: Two customers try to order the last available item at the same moment.
+  responses:
+    - id: first_to_pay
+      label: First to complete payment gets it
+      rule: Stock is reserved only when payment is completed. The other customer sees "sold out".
+      follow_up: Should customers be able to join a waiting list for sold-out items?
+    - id: first_to_add
+      label: First to place the order gets it
+      rule: Stock is reserved when an order is placed. Unpaid orders release stock after a time limit.
+      follow_up: How long should an unpaid order hold the item before it is released?
+    - id: owner_decides
+      label: Owner confirms each order manually
+      rule: Orders are requests until the owner confirms them, so overselling is resolved by the owner.
+      follow_up: How quickly will the owner confirm or decline order requests?
+
+customer_cancels:
+  title: Customer cancels an order
+  decision_area: process_revisions_and_approvals
+  triggers: [order, orders, booking, book, appointment, reservation]
+  situation: A customer cancels an order or booking the day before it is due.
+  responses:
+    - id: full_refund
+      label: Full refund
+      rule: Cancellations are fully refunded at any time before the due date.
+      follow_up: Who issues the refund, and through which method?
+    - id: cutoff
+      label: Refund only before a cut-off
+      rule: Cancellations are refunded only if made before a fixed cut-off time.
+      follow_up: What is the cut-off (for example 48 hours before)?
+    - id: no_refund
+      label: No refunds
+      rule: Orders cannot be cancelled for a refund once placed.
+      follow_up: Where must this policy be shown to customers before they order?
+
+late_content:
+  title: Content arrives late
+  decision_area: inputs_and_dependencies
+  triggers: [website, site, page, pages, content, launch]
+  situation: The launch date is close and the text and photos from the client have not arrived.
+  responses:
+    - id: launch_with_placeholders
+      label: Launch with placeholder content
+      rule: The site may launch with clearly marked placeholders, replaced when content arrives.
+      follow_up: Who is responsible for replacing the placeholders after launch?
+    - id: delay_launch
+      label: Delay the launch
+      rule: The launch date moves back by the delay in receiving content.
+      follow_up: By what date must all content be delivered to keep the launch date?
+    - id: builder_writes
+      label: Builder writes the content
+      rule: The builder drafts the missing content for client approval.
+      follow_up: Is writing content inside the agreed budget, or an extra?
+
+extra_revision_request:
+  title: More changes after sign-off
+  decision_area: process_revisions_and_approvals
+  triggers: [design, website, site, logo, app, changes, revisions]
+  situation: After approving the design, the client asks for a significant new round of changes.
+  responses:
+    - id: included
+      label: Included in the price
+      rule: Revision requests are included until launch.
+      follow_up: Is there a limit on how many revision rounds are included?
+    - id: paid_extra
+      label: Charged as extra work
+      rule: Changes after sign-off are quoted and approved separately before work starts.
+      follow_up: Who on the client side can approve extra work?
+    - id: after_launch
+      label: Collected for a later phase
+      rule: Changes after sign-off are logged and handled in a post-launch phase.
+      follow_up: When should the post-launch phase be scheduled?
+
+payment_fails:
+  title: Online payment fails
+  decision_area: functions_and_content
+  triggers: [pay, payment, payments, checkout, card, online]
+  situation: A customer's card payment fails during checkout.
+  responses:
+    - id: retry
+      label: Let them retry online
+      rule: The order is held while the customer retries payment, then is cancelled if still unpaid.
+      follow_up: How long should a failed-payment order be held?
+    - id: pay_later
+      label: Allow pay on collection instead
+      rule: A failed online payment can switch to pay on collection.
+      follow_up: Should pay-on-collection orders need owner approval?
